@@ -1,7 +1,27 @@
 {
-  "drafts": {},
-  "items": {},
-  "last_draft_run": null,
+  "drafts": {
+    "4a1d4489a7464f": {
+      "link": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+      "message_id": 3,
+      "source": "Google Cloud",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً\nأهلاً بكم في قناة أخبار الذكاء الاصطناعي — أخبار مختارة من المصادر الرسمية للشركات، بلا ضجيج ولا مبالغة.\n\n📰 Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox\n\nSpin up a full-stack, GPU-backed GDC Sandbox in ~45 minutes to accelerate low-to-high CI/CD and sovereign AI\nbehind the air gap.\nContact sales Get started for free\nApplication Modernization\nInfrastructure Modernization…\n\n🔗 https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/\n\n#ذكاء_اصطناعي #أخبار_التقنية #تقنية #GoogleCloud",
+      "title": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
+      "ts": "2026-12-25T13:41:44+00:00"
+    }
+  },
+  "items": {
+    "4a1d4489a7464f": {
+      "channel_message_id": null,
+      "link": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+      "message_id": 3,
+      "source": "Google Cloud",
+      "status": "drafted",
+      "title": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
+      "ts": "2026-12-25T13:41:44+00:00"
+    }
+  },
+  "last_draft_run": "2026-12-25T13:41:44+00:00",
   "last_publish_run": "2026-12-25T11:29:58+00:00",
   "mode": "manual",
   "offset": 0,
