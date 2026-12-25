@@ -424,10 +424,56 @@ def groq_api_key():
     return value
 
 
+def _groq_post(body, headers, timeout):
+    """ينادي Groq. إذا رفض الموديل response_format يعيد المحاولة بدونه."""
+    def call(payload):
+        req = urllib.request.Request(
+            GROQ_URL,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8", "replace"))
+
+    try:
+        return call(body)
+    except urllib.error.HTTPError as exc:
+        if exc.code in (400, 404, 422) and "response_format" in body:
+            alt = dict(body)
+            alt.pop("response_format", None)
+            try:
+                return call(alt)
+            except urllib.error.HTTPError as exc2:
+                raise BotError("Groq رفض الطلب (HTTP %s)" % exc2.code)
+            except Exception as exc2:
+                raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc2).__name__)
+        raise BotError("Groq رفض الطلب (HTTP %s)" % exc.code)
+    except Exception as exc:
+        raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc).__name__)
+
+
+def _parse_json_reply(content):
+    text = (content or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except ValueError:
+        match = re.search(r"\{.*\}", text, re.S)
+        if match:
+            try:
+                return json.loads(match.group(0))
+            except ValueError:
+                pass
+    raise BotError("رد Groq ليس JSON صالحاً")
+
+
 def translate_item(item, cfg):
     """يترجم عنوان الخبر ومقتطفه إلى العربية عبر Groq. يرفع BotError عند أي فشل."""
     settings = cfg.get("translation") or {}
-    model = settings.get("model") or "llama-3.3-70b-versatile"
+    model = settings.get("model") or "openai/gpt-oss-120b"
     timeout = int(settings.get("timeout_seconds") or 25)
     max_chars = int(settings.get("max_chars") or 3000)
 
@@ -436,10 +482,6 @@ def translate_item(item, cfg):
     if not title and not summary:
         raise BotError("لا يوجد نص لترجمته")
 
-    payload = json.dumps(
-        {"title": title, "summary": summary[:max_chars]},
-        ensure_ascii=False,
-    ).encode("utf-8")
     body = {
         "model": model,
         "temperature": 0.2,
@@ -447,7 +489,10 @@ def translate_item(item, cfg):
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": TRANSLATION_PROMPT},
-            {"role": "user", "content": payload.decode("utf-8")},
+            {
+                "role": "user",
+                "content": json.dumps({"title": title, "summary": summary[:max_chars]}, ensure_ascii=False),
+            },
         ],
     }
     headers = {
@@ -455,28 +500,14 @@ def translate_item(item, cfg):
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
-    req = urllib.request.Request(
-        GROQ_URL,
-        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            result = json.loads(resp.read().decode("utf-8", "replace"))
-    except urllib.error.HTTPError as exc:
-        raise BotError("Groq رفض الطلب (HTTP %s)" % exc.code)
-    except Exception as exc:  # مهلة، شبكة، رد غير صالح
-        raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc).__name__)
 
+    result = _groq_post(body, headers, timeout)
     try:
         content = result["choices"][0]["message"]["content"]
-        data = json.loads(content)
     except (KeyError, IndexError, TypeError):
         raise BotError("رد Groq غير مفهوم")
-    except ValueError:
-        raise BotError("رد Groq ليس JSON صالحاً")
 
+    data = _parse_json_reply(content)
     new_title = (data.get("title") or "").strip()
     new_summary = (data.get("summary") or "").strip()
     if not new_title:
