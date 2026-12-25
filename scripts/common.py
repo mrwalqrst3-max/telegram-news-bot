@@ -405,7 +405,93 @@ def pick_hashtags(item, cfg):
     return tags[: int(cfg.get("hashtags_max", 6))]
 
 
-def format_post(item, cfg):
+# ---------------------------------------------------------------- الترجمة (Groq)
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+TRANSLATION_PROMPT = (
+    "أنت محرر أخبار تقنية. ترجم العنوان والمقتطف إلى العربية الفصحى بأسلوب إخباري واضح ومباشر، "
+    "بلا مبالغة وبلا حشو. أبقِ أسماء الشركات والمنتجات والأرقام كما هي، ويمكن كتابتها بالحروف اللاتينية. "
+    "لا تترجم الرابط ولا تضفه. أعد JSON فقط بهذا الشكل بلا أي شرح: "
+    '{"title": "...", "summary": "..."}'
+)
+
+
+def groq_api_key():
+    value = os.environ.get("GROQ_API_KEY", "").strip()
+    if not value:
+        raise BotError("المتغير GROQ_API_KEY غير موجود في البيئة")
+    return value
+
+
+def translate_item(item, cfg):
+    """يترجم عنوان الخبر ومقتطفه إلى العربية عبر Groq. يرفع BotError عند أي فشل."""
+    settings = cfg.get("translation") or {}
+    model = settings.get("model") or "llama-3.3-70b-versatile"
+    timeout = int(settings.get("timeout_seconds") or 25)
+    max_chars = int(settings.get("max_chars") or 3000)
+
+    title = re.sub(r"\s+", " ", item.get("title", "")).strip()
+    summary = re.sub(r"\s+", " ", item.get("summary", "")).strip()
+    if not title and not summary:
+        raise BotError("لا يوجد نص لترجمته")
+
+    payload = json.dumps(
+        {"title": title, "summary": summary[:max_chars]},
+        ensure_ascii=False,
+    ).encode("utf-8")
+    body = {
+        "model": model,
+        "temperature": 0.2,
+        "max_tokens": 900,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": TRANSLATION_PROMPT},
+            {"role": "user", "content": payload.decode("utf-8")},
+        ],
+    }
+    headers = {
+        "Authorization": "Bearer " + groq_api_key(),
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    req = urllib.request.Request(
+        GROQ_URL,
+        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            result = json.loads(resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        raise BotError("Groq رفض الطلب (HTTP %s)" % exc.code)
+    except Exception as exc:  # مهلة، شبكة، رد غير صالح
+        raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc).__name__)
+
+    try:
+        content = result["choices"][0]["message"]["content"]
+        data = json.loads(content)
+    except (KeyError, IndexError, TypeError):
+        raise BotError("رد Groq غير مفهوم")
+    except ValueError:
+        raise BotError("رد Groq ليس JSON صالحاً")
+
+    new_title = (data.get("title") or "").strip()
+    new_summary = (data.get("summary") or "").strip()
+    if not new_title:
+        raise BotError("ترجمة العنوان رجعت فارغة")
+
+    item["title_source"] = title
+    item["summary_source"] = summary
+    item["title"] = new_title
+    if new_summary:
+        item["summary"] = new_summary
+    item["translated"] = True
+    return item
+
+
+def format_post(item, cfg, translated=True):
     greeting = cfg.get("greeting") or "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً"
     welcome = (cfg.get("welcome_line") or "").replace("{channel_name}", cfg.get("channel_name", ""))
     title = re.sub(r"\s+", " ", item.get("title", "")).strip()
@@ -417,6 +503,8 @@ def format_post(item, cfg):
         parts.append(welcome)
     parts.append("")
     parts.append("📰 " + title)
+    if not translated:
+        parts.append("⚠️ (بلا ترجمة — النص بلغة المصدر)")
     if lines:
         parts.append("")
         parts.extend(lines)
