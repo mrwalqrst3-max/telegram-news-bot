@@ -10,6 +10,14 @@
   "summary_max_lines": 5,
   "summary_max_chars": 700,
   "enrich_from_page": true,
+  "translation": {
+    "enabled": true,
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "timeout_seconds": 25,
+    "max_chars": 3000,
+    "on_failure": "source_with_note"
+  },
   "hashtags": ["#ذكاء_اصطناعي", "#أخبار_التقنية", "#تقنية"],
   "hashtags_max": 6,
   "priority_keywords": [
