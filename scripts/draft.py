@@ -121,7 +121,16 @@ def main():
     if cfg.get("enrich_from_page", True):
         best = common.enrich_item(best)
 
-    post = common.format_post(best, cfg)
+    translated = True
+    if (cfg.get("translation") or {}).get("enabled"):
+        try:
+            common.translate_item(best, cfg)
+            common.log("تمت ترجمة الخبر إلى العربية.")
+        except common.BotError as exc:
+            translated = False
+            common.log("تعذرت الترجمة: %s — سيُرسل الخبر بلغة المصدر." % exc)
+
+    post = common.format_post(best, cfg, translated=translated)
     common.log("الخبر المختار: [%s] %s (%s)" % (
         best.get("source", "?"), best.get("title", "")[:90], common.local_time(best.get("published"))))
 
