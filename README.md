@@ -116,13 +116,24 @@ git push -u origin main
 
 ### 6. إضافة الأسرار
 
-في المستودع: `Settings` ← `Secrets and variables` ← `Actions` ← `New repository secret`. أضف ثلاثة أسرار:
+في المستودع: `Settings` ← `Secrets and variables` ← `Actions` ← `New repository secret`. أضف أربعة أسرار:
 
 | الاسم | القيمة |
 | --- | --- |
 | `TELEGRAM_BOT_TOKEN` | التوكن من BotFather |
 | `OWNER_CHAT_ID` | رقم محادثتك من الخطوة 4 |
 | `CHANNEL_ID` | `@اسم_القناة` أو `-100...` من الخطوة 3 |
+| `GROQ_API_KEY` | مفتاح Groq من console.groq.com — يستخدم لترجمة العنوان والمقتطف إلى العربية |
+
+### الترجمة إلى العربية
+
+خطوة الترجمة مضمّنة في `scripts/draft.py` وتعمل عبر Groq (`chat/completions`)، والإعدادات في `config.json` تحت `translation`:
+
+- `enabled`: تشغيل أو إيقاف الترجمة.
+- `model`: اسم الموديل على Groq (الافتراضي `llama-3.3-70b-versatile`). غيّره إذا تغيّر اسم الموديل عند Groq.
+- `on_failure`: عند فشل الترجمة (مفتاح ناقص، مهلة، رد غير صالح) يُرسل المنشور بلغة المصدر مع سطر تنبيه صغير، ولا يتوقف النشر.
+
+الترجمة تشمل العنوان والمقتطف فقط. الرابط واسم المصدر يبقيان كما هما.
 
 ### 7. تفعيل Actions
 
