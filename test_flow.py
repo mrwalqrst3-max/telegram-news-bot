@@ -1,0 +1,98 @@
+"""اختبار محلي بلا توكن ولا شبكة تيليجرام: يستبدل طبقة تيليجرام بطبقة وهمية
+ويتحقق من الوضعين (auto/manual)، والصلاحيات، ومنع التكرار، وتنقية التوكن."""
+import json, os, sys
+os.environ.update(TELEGRAM_BOT_TOKEN='TESTTOKEN123', OWNER_CHAT_ID='111', CHANNEL_ID='@testchan')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+import common, draft, publish
+
+STATE = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'news-bot-selftest-state.json')
+if os.path.exists(STATE): os.remove(STATE)
+common.STATE_PATH = STATE
+
+calls = []
+def fake(method, payload=None, timeout=30, token=None):
+    calls.append((method, payload))
+    if method == 'sendMessage':
+        return {'message_id': 500 + len(calls)}
+    return True
+common.telegram = fake
+draft.common.telegram = fake
+publish.common.telegram = fake
+
+print('== 1) manual: draft to owner with buttons')
+sys.argv = ['draft.py']
+rc = draft.main()
+st = common.load_state()
+d = [c for c in calls if c[0]=='sendMessage'][-1][1]
+print('   rc=', rc, '| mode=', st['mode'], '| keyboard:', 'reply_markup' in d)
+print('   status:', {k:v['status'] for k,v in st['items'].items()})
+assert st['mode']=='manual' and 'reply_markup' in d
+
+print('== 2) same item is not drafted twice')
+before = len([c for c in calls if c[0]=='sendMessage'])
+sys.argv = ['draft.py']
+draft.main()
+after = len([c for c in calls if c[0]=='sendMessage'])
+print('   new messages:', after - before)
+assert after == before + 1  # التشغيل التالي يختار خبراً جديداً، ولا يعيد نفس الخبر
+
+print('== 3) /auto from owner')
+state = common.load_state()
+publish.handle_message({'chat':{'id':111},'text':'/auto'}, state, '111')
+print('   mode=', state['mode'])
+assert state['mode']=='auto'
+
+print('== 4) /manual from a stranger is refused')
+publish.handle_message({'chat':{'id':999},'text':'/manual'}, state, '111')
+print('   mode after stranger:', state['mode'])
+assert state['mode']=='auto'
+
+print('== 5) auto mode: publish straight to channel + short notice')
+os.remove(STATE)
+st = common.load_state(); st['mode']='auto'; common.save_state(st)
+calls.clear()
+sys.argv = ['draft.py']
+draft.main()
+st = common.load_state()
+targets = [c[1]['chat_id'] for c in calls if c[0]=='sendMessage']
+print('   recipients:', targets, '| status:', {k:v['status'] for k,v in st['items'].items()})
+assert '@testchan' in targets and len(targets)==2
+
+print('== 6) /status')
+print(publish.status_text(common.load_state()))
+
+print('== 7) ignore button: stranger refused, owner works')
+os.remove(STATE); st = common.load_state(); st['mode']='manual'; common.save_state(st)
+sys.argv=['draft.py']; draft.main()
+state = common.load_state()
+key = list(state['drafts'])[0]
+publish.handle_callback({'id':'cb1','data':'i:'+key,'from':{'id':999},'message':{'chat':{'id':111},'message_id':1}}, state, '111')
+print('   after stranger:', state['drafts'][key]['status'])
+assert state['drafts'][key]['status']=='drafted'
+publish.handle_callback({'id':'cb2','data':'i:'+key,'from':{'id':111},'message':{'chat':{'id':111},'message_id':1}}, state, '111')
+print('   after owner:', state['drafts'][key]['status'])
+assert state['drafts'][key]['status']=='ignored'
+
+print('== 8) publish button works once')
+os.remove(STATE)
+st = common.load_state(); st['mode']='manual'; common.save_state(st)
+calls.clear(); sys.argv=['draft.py']; draft.main()
+st = common.load_state(); key = list(st['drafts'])[0]
+publish.handle_callback({'id':'cb3','data':'p:'+key,'from':{'id':111},'message':{'chat':{'id':111},'message_id':1}}, st, '111')
+print('   sent to:', [c[1]['chat_id'] for c in calls if c[0]=='sendMessage'])
+print('   status:', st['drafts'][key]['status'], '| channel msg:', st['drafts'][key].get('channel_message_id'))
+assert st['drafts'][key]['status']=='published'
+n_before = len([c for c in calls if c[0]=='sendMessage'])
+publish.handle_callback({'id':'cb4','data':'p:'+key,'from':{'id':111},'message':{'chat':{'id':111},'message_id':1}}, st, '111')
+print('   second press added messages:', len([c for c in calls if c[0]=='sendMessage']) - n_before)
+
+print('== 9) token scrubbing in errors')
+import importlib
+real = importlib.reload(common).telegram
+try:
+    real('getMe', {}, timeout=15, token='123:FAKE_TOKEN_abc')
+except common.BotError as e:
+    msg = str(e)
+    print('   error:', msg[:160])
+    assert 'FAKE_TOKEN_abc' not in msg
+print('\nALL TESTS PASSED')

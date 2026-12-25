@@ -1,0 +1,45 @@
+name: draft-post
+
+# 10:00 / 13:00 / 16:00 / 19:00 / 21:00 / 23:00 بتوقيت إسطنبول (UTC+3)
+# ملاحظة: GitHub Actions يحسب بالتوقيت العالمي UTC، فالمطابق هو 7,10,13,16,18,20.
+on:
+  schedule:
+    - cron: '0 7,10,13,16,18,20 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'تجربة فقط: اطبع المنشور في اللوج بدون إرسال'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-bot-state
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: توليد المسودة وإرسالها للمالك
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: python3 scripts/draft.py
+
+      - name: حفظ الحالة في المستودع
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: bash scripts/save_state.sh

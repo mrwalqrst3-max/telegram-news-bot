@@ -1,0 +1,549 @@
+"""أدوات مشتركة: جلب الخلاصات، تنظيف النص، نداءات تيليجرام، وملف الحالة.
+
+بايثون 3 قياسي فقط، بلا أي اعتماديات خارجية.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import html as html_mod
+import json
+import os
+import re
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import zlib
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+
+USER_AGENT = "TelegramNewsBot/1.0 (stdlib; +https://github.com)"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_PATH = os.environ.get("STATE_PATH") or os.path.join(ROOT, "state", "state.json")
+CONFIG_PATH = os.environ.get("CONFIG_PATH") or os.path.join(ROOT, "config.json")
+ISTANBUL = timezone(timedelta(hours=3))
+
+
+class BotError(Exception):
+    """خطأ مفهوم للمشغّل، برسالة عربية قابلة للقراءة."""
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# ---------------------------------------------------------------- الإعدادات
+
+def load_config(path=None):
+    path = path or CONFIG_PATH
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except FileNotFoundError:
+        raise BotError("ملف الإعداد غير موجود: %s" % path)
+    except json.JSONDecodeError as exc:
+        raise BotError("ملف الإعداد فيه خطأ صياغة JSON: %s" % exc)
+    if not isinstance(cfg.get("sources"), list) or not cfg["sources"]:
+        raise BotError("قائمة المصادر في config.json فارغة")
+    return cfg
+
+
+# ---------------------------------------------------------------- الشبكة
+
+def http_get(url, timeout=25):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, "
+                  "application/feed+json, application/json;q=0.8, text/xml;q=0.8, */*;q=0.5",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "").lower()
+        final_url = resp.geturl()
+    if encoding == "gzip":
+        try:
+            raw = gzip.decompress(raw)
+        except OSError:
+            pass
+    elif encoding == "deflate":
+        try:
+            raw = zlib.decompress(raw)
+        except zlib.error:
+            try:
+                raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+            except zlib.error:
+                pass
+    return raw, final_url
+
+
+# ---------------------------------------------------------------- تنظيف النص
+
+_BLOCK_TAGS = {
+    "p", "div", "br", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6",
+    "tr", "td", "th", "table", "section", "article", "header", "footer",
+    "blockquote", "pre", "figure", "figcaption", "hr",
+}
+_SKIP_TAGS = {"script", "style", "noscript", "svg", "iframe"}
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _SKIP_TAGS:
+            self._skip += 1
+        elif tag in _BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in _SKIP_TAGS:
+            if self._skip:
+                self._skip -= 1
+        elif tag in _BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self._skip:
+            self.parts.append(data)
+
+
+def _collapse(text):
+    text = text.replace("\u00a0", " ").replace("\r", "\n")
+    lines = []
+    for line in text.split("\n"):
+        line = re.sub(r"[ \t\f\v]+", " ", line).strip()
+        if line:
+            lines.append(line)
+        elif lines and lines[-1] != "":
+            lines.append("")
+    while lines and lines[-1] == "":
+        lines.pop()
+    return "\n".join(lines).strip()
+
+
+def clean_html(text):
+    """يحوّل HTML أو نصاً خاماً إلى نص عادي بأسطر نظيفة."""
+    if not text:
+        return ""
+    text = str(text)
+    if "<" not in text and "&" not in text:
+        return _collapse(text)
+    parser = _TextExtractor()
+    try:
+        parser.feed(text)
+        parser.close()
+        out = "".join(parser.parts)
+    except Exception:
+        out = re.sub(r"<[^>]+>", " ", text)
+    return _collapse(html_mod.unescape(out))
+
+
+def _sentences(text):
+    text = _collapse(text)
+    out = []
+    for block in re.split(r"\n+", text):
+        block = block.strip()
+        if not block:
+            continue
+        for part in re.split(r"(?<=[.!?؟。])\s+(?=[A-Z0-9\"'“«(])", block):
+            part = part.strip()
+            if part:
+                out.append(part)
+    return out
+
+
+_JUNK_SENTENCE = re.compile(
+    r"^(read more|read the full|learn more|the post .* appeared first|continue reading|"
+    r"subscribe|share this|click here|image|photo|credit:?)\b",
+    re.I,
+)
+
+
+def _usable(sentence):
+    if len(sentence) < 25:
+        return False
+    if _JUNK_SENTENCE.match(sentence):
+        return False
+    return True
+
+
+def _wrap(line, width=110):
+    words = line.split()
+    out, cur = [], ""
+    for word in words:
+        if not cur:
+            cur = word
+        elif len(cur) + 1 + len(word) <= width:
+            cur += " " + word
+        else:
+            out.append(cur)
+            cur = word
+    if cur:
+        out.append(cur)
+    return out
+
+
+def build_summary_lines(text, cfg):
+    """يبني ملخصاً من ٣ إلى ٥ أسطر من نص المصدر نفسه، بلا إضافة أي معلومة."""
+    min_lines = int(cfg.get("summary_min_lines", 3))
+    max_lines = int(cfg.get("summary_max_lines", 5))
+    max_chars = int(cfg.get("summary_max_chars", 700))
+    sentences = [s for s in _sentences(text) if _usable(s)]
+    if not sentences:
+        sentences = [s for s in _sentences(text) if s]
+    lines, used = [], 0
+    for sentence in sentences:
+        if len(lines) >= max_lines or used >= max_chars:
+            break
+        room = max_chars - used
+        if len(sentence) > room:
+            sentence = sentence[: max(0, room - 1)].rstrip(" ,;:-") + "…"
+        for piece in _wrap(sentence):
+            if len(lines) >= max_lines:
+                break
+            lines.append(piece)
+            used += len(piece)
+        if used >= max_chars:
+            break
+    if len(lines) < min_lines and lines:
+        merged = " ".join(lines)
+        wrapped = _wrap(merged, width=90)
+        lines = wrapped[:max_lines]
+    terminal = (".", "!", "?", "؟", "。", "…", '"', ")", "”")
+    if lines and not lines[-1].rstrip().endswith(terminal):
+        if len(lines) > 1 and lines[-2].rstrip().endswith(terminal):
+            lines.pop()
+        else:
+            lines[-1] = lines[-1].rstrip(" ,;:-—–") + "…"
+    return lines
+
+
+# ---------------------------------------------------------------- قراءة الخلاصات
+
+def _local(tag):
+    return tag.split("}")[-1].lower() if isinstance(tag, str) else ""
+
+
+def parse_date(value):
+    if not value:
+        return None
+    value = str(value).strip()
+    if not value:
+        return None
+    try:
+        dt = parsedate_to_datetime(value)
+        if dt is not None:
+            return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError, IndexError):
+        pass
+    cleaned = value.replace("Z", "+00:00")
+    for candidate in (cleaned, cleaned[:19]):
+        try:
+            dt = datetime.fromisoformat(candidate)
+            return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d %b %Y %H:%M:%S"):
+        try:
+            return datetime.strptime(value[: len(fmt) + 4], fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def item_key(link_or_title):
+    return hashlib.sha1(link_or_title.strip().lower().encode("utf-8")).hexdigest()[:14]
+
+
+def _parse_json_feed(text, source):
+    data = json.loads(text)
+    items = []
+    for raw in data.get("items", []) or []:
+        title = clean_html(raw.get("title") or "")
+        link = (raw.get("url") or raw.get("external_url") or raw.get("id") or "").strip()
+        body = clean_html(raw.get("content_text") or raw.get("content_html") or raw.get("summary") or "")
+        items.append({
+            "title": title,
+            "link": link,
+            "summary": body,
+            "published": parse_date(raw.get("date_published") or raw.get("date_modified")),
+            "source": source.get("name", ""),
+            "source_url": source.get("url", ""),
+            "weight": int(source.get("weight", 1)),
+            "hashtags": list(source.get("hashtags") or []),
+        })
+    return items
+
+
+def parse_feed(data, source):
+    text = data.decode("utf-8", "replace").strip()
+    if not text:
+        raise BotError("خلاصة فارغة")
+    if text[0] in "{[":
+        return _parse_json_feed(text, source)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        root = ET.fromstring(text.encode("utf-8"))
+
+    items = []
+    for node in root.iter():
+        if _local(node.tag) not in ("item", "entry"):
+            continue
+        fields = {}
+        for child in list(node):
+            name = _local(child.tag)
+            if name == "link":
+                href = (child.get("href") or "").strip()
+                rel = (child.get("rel") or "alternate").lower()
+                if href and rel == "alternate" and not fields.get("link"):
+                    fields["link"] = href
+                elif child.text and child.text.strip() and not fields.get("link"):
+                    fields["link"] = child.text.strip()
+            elif name in ("title", "description", "summary", "content", "encoded", "id", "guid",
+                          "pubdate", "published", "updated", "date", "name"):
+                value = child.text or ""
+                if name in ("content", "encoded"):
+                    if len(value) > len(fields.get("content", "")):
+                        fields["content"] = value
+                elif name in ("description", "summary"):
+                    if len(value) > len(fields.get("summary", "")):
+                        fields["summary"] = value
+                elif name in ("pubdate", "published", "updated", "date"):
+                    if not fields.get("published"):
+                        fields["published"] = value
+                elif name in ("link", "id", "guid", "title"):
+                    if not fields.get(name):
+                        fields[name] = value
+        title = clean_html(fields.get("title", "")).replace("\n", " ").strip()
+        link = (fields.get("link") or fields.get("guid") or fields.get("id") or "").strip()
+        body = clean_html(fields.get("content") or fields.get("summary") or "")
+        if title and body.lower().startswith(title.lower()[:40].lower()):
+            body = body[len(title):].lstrip(" :–—-")
+        items.append({
+            "title": title,
+            "link": link,
+            "summary": body,
+            "published": parse_date(fields.get("published")),
+            "source": source.get("name", ""),
+            "source_url": source.get("url", ""),
+            "weight": int(source.get("weight", 1)),
+            "hashtags": list(source.get("hashtags") or []),
+        })
+    return items
+
+
+def enrich_item(item, timeout=20):
+    """يحسّن الملخص من صفحة الخبر نفسها إذا كان ملخص الخلاصة قصيراً."""
+    if not item.get("link") or item.get("summary") and len(item["summary"]) > 320:
+        return item
+    try:
+        raw, _ = http_get(item["link"], timeout=timeout)
+    except Exception:
+        return item
+    page = raw.decode("utf-8", "replace")
+    description = ""
+    match = re.search(
+        r'<meta[^>]+(?:property|name)=["\'](?:og:description|twitter:description|description)["\'][^>]*>',
+        page, re.I)
+    if match:
+        tag = match.group(0)
+        content = re.search(r'content=["\'](.*?)["\']', tag, re.S | re.I)
+        if content:
+            description = clean_html(content.group(1))
+    paragraphs = []
+    for match in re.finditer(r"<p[^>]*>(.*?)</p>", page, re.S | re.I):
+        text = clean_html(match.group(1))
+        if len(text) > 80 and not _JUNK_SENTENCE.match(text):
+            paragraphs.append(text)
+        if len(paragraphs) >= 3:
+            break
+    combined = "\n".join([description] + paragraphs).strip()
+    if len(combined) > len(item.get("summary", "")):
+        item["summary"] = combined
+    return item
+
+
+def fetch_source(source, max_items=25, timeout=25):
+    data, _ = http_get(source["url"], timeout=timeout)
+    items = parse_feed(data, source)
+    items = [i for i in items if i.get("title") and i.get("link")]
+    items.sort(key=lambda i: i.get("published") or datetime(1970, 1, 1, tzinfo=timezone.utc), reverse=True)
+    return items[:max_items]
+
+
+# ---------------------------------------------------------------- الاختيار والصياغة
+
+def score_item(item, cfg, now=None):
+    now = now or datetime.now(timezone.utc)
+    score = int(item.get("weight", 1)) * 10
+    haystack = (item.get("title", "") + " " + item.get("summary", "")[:600]).lower()
+    for word in cfg.get("priority_keywords", []):
+        if word.lower() in haystack:
+            score += 12
+    published = item.get("published")
+    if published:
+        hours = max(0.0, (now - published).total_seconds() / 3600.0)
+        score += max(0, int(24 - min(hours, 24)))
+    else:
+        score -= 5
+    return score
+
+
+def pick_hashtags(item, cfg):
+    tags = []
+    for tag in list(cfg.get("hashtags") or []) + list(item.get("hashtags") or []):
+        tag = tag.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags[: int(cfg.get("hashtags_max", 6))]
+
+
+def format_post(item, cfg):
+    greeting = cfg.get("greeting") or "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً"
+    welcome = (cfg.get("welcome_line") or "").replace("{channel_name}", cfg.get("channel_name", ""))
+    title = re.sub(r"\s+", " ", item.get("title", "")).strip()
+    lines = build_summary_lines(item.get("summary", ""), cfg)
+    tags = pick_hashtags(item, cfg)
+
+    parts = [greeting]
+    if welcome:
+        parts.append(welcome)
+    parts.append("")
+    parts.append("📰 " + title)
+    if lines:
+        parts.append("")
+        parts.extend(lines)
+    parts.append("")
+    parts.append("🔗 " + item.get("link", ""))
+    if tags:
+        parts.append("")
+        parts.append(" ".join(tags))
+    return "\n".join(parts).strip()
+
+
+def draft_keyboard(key):
+    return {"inline_keyboard": [[
+        {"text": "✅ نشر", "callback_data": "p:" + key},
+        {"text": "🗑 تجاهل", "callback_data": "i:" + key},
+    ]]}
+
+
+# ---------------------------------------------------------------- تيليجرام
+
+def _sanitize(text, token):
+    text = str(text)
+    if token:
+        text = text.replace(token, "***")
+    return text
+
+
+def telegram(method, payload=None, timeout=30, token=None):
+    token = token or os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        raise BotError("المتغير TELEGRAM_BOT_TOKEN غير موجود في البيئة")
+    url = "https://api.telegram.org/bot%s/%s" % (token, method)
+    body = json.dumps(payload or {}).encode("utf-8")
+    request = urllib.request.Request(
+        url, data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")
+        raise BotError("تيليجرام رفض %s: %s" % (method, _sanitize(detail, token)))
+    except Exception as exc:  # noqa: BLE001 - نريد رسالة نظيفة فقط
+        raise BotError("تعذر الاتصال بتيليجرام (%s): %s" % (method, _sanitize(exc, token)))
+    if not data.get("ok"):
+        raise BotError("تيليجرام رفض %s: %s" % (method, _sanitize(json.dumps(data, ensure_ascii=False), token)))
+    return data.get("result")
+
+
+def owner_chat_id():
+    value = os.environ.get("OWNER_CHAT_ID", "").strip()
+    if not value:
+        raise BotError("المتغير OWNER_CHAT_ID غير موجود في البيئة")
+    return value
+
+
+def channel_id():
+    value = os.environ.get("CHANNEL_ID", "").strip()
+    if not value:
+        raise BotError("المتغير CHANNEL_ID غير موجود في البيئة")
+    return value
+
+
+# ---------------------------------------------------------------- الحالة
+
+def new_state():
+    return {
+        "version": 1,
+        "mode": "manual",
+        "offset": 0,
+        "items": {},
+        "drafts": {},
+        "last_draft_run": None,
+        "last_publish_run": None,
+    }
+
+
+def get_mode(state):
+    mode = str(state.get("mode") or "manual").lower()
+    return mode if mode in ("auto", "manual") else "manual"
+
+
+def load_state(path=None):
+    path = path or STATE_PATH
+    try:
+        with open(path, encoding="utf-8") as fh:
+            state = json.load(fh)
+    except FileNotFoundError:
+        return new_state()
+    except json.JSONDecodeError:
+        log("تنبيه: ملف الحالة تالف، سيبدأ من حالة جديدة.")
+        return new_state()
+    base = new_state()
+    base.update(state)
+    base.setdefault("items", {})
+    base.setdefault("drafts", {})
+    return base
+
+
+def save_state(state, path=None):
+    path = path or STATE_PATH
+    directory = os.path.dirname(path) or "."
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=directory, prefix=".state-", suffix=".json")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        json.dump(state, fh, ensure_ascii=False, indent=2, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
+def prune_state(state, days=45):
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    for bucket in ("items", "drafts"):
+        table = state.get(bucket) or {}
+        for key in [k for k, v in table.items() if str(v.get("ts", "")) < cutoff and v.get("status") in (None, "published", "ignored")]:
+            table.pop(key, None)
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def local_time(dt):
+    if not dt:
+        return ""
+    return dt.astimezone(ISTANBUL).strftime("%Y-%m-%d %H:%M")
+
+
+def fail(message, code=1):
+    print("خطأ: " + message, file=sys.stderr, flush=True)
+    sys.exit(code)

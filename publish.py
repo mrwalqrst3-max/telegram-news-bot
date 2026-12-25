@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""سير العمل الثاني: يقرأ أوامر المالك وأزراره وينفّذها.
+
+أوامر الخاص (من OWNER_CHAT_ID فقط):
+- /auto    : الوضع التلقائي — المنشور يُنشر على القناة فوراً وقت الجدولة، مع إشعار قصير بعده.
+- /manual  : الوضع اليدوي (الافتراضي) — مسودة على الخاص بزرّي «نشر» و«تجاهل»، ولا نشر بدون موافقة.
+- /status  : الوضع الحالي وآخر تشغيل والأرقام.
+- /id      : رقم المحادثة.
+
+الأزرار:
+- «نشر»  -> يبعت المنشور للقناة مرة واحدة، ويؤكد.
+- «تجاهل» -> يسجّله كمتجاهل ولا ينشر.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import common  # noqa: E402
+
+HELP_TEXT = (
+    "أوامر البوت:\n"
+    "/auto — نشر تلقائي على القناة وقت الجدولة، مع إشعار بعد كل نشر.\n"
+    "/manual — الوضع اليدوي: مسودة على الخاص بزرّي «نشر» و«تجاهل».\n"
+    "/status — الوضع الحالي وآخر تشغيل.\n"
+    "/id — رقم محادثتك (OWNER_CHAT_ID)."
+)
+
+
+def answer(callback_id, text=None, alert=False):
+    payload = {"callback_query_id": callback_id}
+    if text:
+        payload["text"] = text[:190]
+        payload["show_alert"] = bool(alert)
+    try:
+        common.telegram("answerCallbackQuery", payload)
+    except common.BotError as exc:
+        common.log("تنبيه: تعذر الرد على الزر: %s" % exc)
+
+
+def edit_message(chat_id, message_id, text, remove_keyboard=True):
+    payload = {"chat_id": chat_id, "message_id": message_id, "text": text[:4000]}
+    if remove_keyboard:
+        payload["reply_markup"] = {"inline_keyboard": []}
+    try:
+        common.telegram("editMessageText", payload)
+    except common.BotError as exc:
+        common.log("تنبيه: تعذر تعديل رسالة المسودة: %s" % exc)
+
+
+def reply(chat_id, text):
+    try:
+        common.telegram("sendMessage", {"chat_id": chat_id, "text": text,
+                                        "disable_web_page_preview": True})
+    except common.BotError as exc:
+        common.log("تنبيه: تعذر إرسال الرد: %s" % exc)
+
+
+def status_text(state):
+    items = state.get("items") or {}
+    drafts = state.get("drafts") or {}
+    published = sum(1 for v in items.values() if v.get("status") == "published")
+    ignored = sum(1 for v in items.values() if v.get("status") == "ignored")
+    pending = sum(1 for v in drafts.values() if v.get("status") == "drafted")
+    mode = common.get_mode(state)
+    lines = [
+        "الوضع الحالي: %s" % ("تلقائي (ينشر لحاله)" if mode == "auto" else "يدوي (بانتظار موافقتك)"),
+        "آخر توليد منشور: %s" % (state.get("last_draft_run") or "لم يعمل بعد"),
+        "آخر قراءة أزرار: %s" % (state.get("last_publish_run") or "لم يعمل بعد"),
+        "منشورات نُشرت: %d" % published,
+        "أخبار تُجوهلت: %d" % ignored,
+        "مسودات بانتظارك: %d" % pending,
+    ]
+    if pending:
+        lines.append("\nاضغط «نشر» أو «تجاهل» على المسودة المعلّقة.")
+    lines.append("\n/auto للتبديل إلى التلقائي، /manual لليدوي.")
+    return "\n".join(lines)
+
+
+def handle_callback(query, state, owner):
+    data = (query.get("data") or "").strip()
+    sender = str((query.get("from") or {}).get("id", ""))
+    callback_id = query.get("id")
+    message = query.get("message") or {}
+    chat_id = (message.get("chat") or {}).get("id")
+    message_id = message.get("message_id")
+
+    if sender != str(owner):
+        answer(callback_id, "غير مصرح.", alert=True)
+        common.log("تم تجاهل ضغط زر من معرّف غير المالك: %s" % sender)
+        return
+
+    if ":" not in data:
+        answer(callback_id, "زر غير معروف.")
+        return
+    action, key = data.split(":", 1)
+    draft = (state.get("drafts") or {}).get(key)
+    if not draft:
+        answer(callback_id, "انتهت صلاحية هذه المسودة أو نُشرت سابقاً.", alert=True)
+        return
+    status = draft.get("status")
+    if status == "published":
+        answer(callback_id, "هذا الخبر نُشر بالفعل.")
+        return
+    if status == "ignored":
+        answer(callback_id, "هذا الخبر متجاهل بالفعل.")
+        return
+
+    if action == "i":
+        draft["status"] = "ignored"
+        draft["ts"] = common.now_iso()
+        state.setdefault("items", {}).setdefault(key, {})["status"] = "ignored"
+        answer(callback_id, "تم التجاهل، لن يُنشر.")
+        if chat_id and message_id:
+            edit_message(chat_id, message_id,
+                         "🗑 تم التجاهل، ولن يُنشر هذا الخبر.\n\n" + draft.get("text", ""))
+        common.log("تجاهل المالك الخبر: %s" % draft.get("title", "")[:80])
+        return
+
+    if action == "p":
+        channel = common.channel_id()
+        try:
+            result = common.telegram("sendMessage", {
+                "chat_id": channel,
+                "text": draft.get("text", ""),
+                "disable_web_page_preview": False,
+            })
+        except common.BotError as exc:
+            answer(callback_id, "فشل النشر: %s" % exc, alert=True)
+            common.log("فشل النشر على القناة: %s" % exc)
+            return
+        draft["status"] = "published"
+        draft["ts"] = common.now_iso()
+        draft["channel_message_id"] = result.get("message_id")
+        item = state.setdefault("items", {}).setdefault(key, {})
+        item["status"] = "published"
+        item["ts"] = common.now_iso()
+        item["channel_message_id"] = result.get("message_id")
+        answer(callback_id, "نُشر على القناة ✅")
+        if chat_id and message_id:
+            edit_message(chat_id, message_id, "✅ نُشر على القناة.\n\n" + draft.get("text", ""))
+        common.log("نُشر على القناة: %s" % draft.get("title", "")[:80])
+        return
+
+    answer(callback_id, "زر غير معروف.")
+
+
+def handle_message(message, state, owner):
+    chat_id = (message.get("chat") or {}).get("id")
+    text = (message.get("text") or "").strip()
+    if not chat_id:
+        return
+    chat = str(chat_id)
+    command = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+
+    if command in ("/id", "/chatid"):
+        reply(chat_id, "رقم محادثتك: %s\n\n%s" % (chat_id, HELP_TEXT))
+        return
+
+    if chat != str(owner):
+        reply(chat_id, "هذا بوت خاص، والأوامر تُقبل من المالك فقط.")
+        common.log("تم تجاهل أمر من معرّف غير المالك: %s" % chat)
+        return
+
+    if command == "/auto":
+        state["mode"] = "auto"
+        state["mode_changed_at"] = common.now_iso()
+        reply(chat_id, "تم التحويل إلى الوضع التلقائي ✅\n"
+                       "من الآن، المنشور يُنشر على القناة مباشرة وقت الجدولة، ويصلك إشعار قصير بعده.\n"
+                       "التغيير يسري من التشغيل القادم (خلال 10 دقائق كحد أقصى).\n"
+                       "/manual للرجوع إلى اليدوي.")
+        common.log("المالك بدّل الوضع إلى auto")
+        return
+
+    if command == "/manual":
+        state["mode"] = "manual"
+        state["mode_changed_at"] = common.now_iso()
+        reply(chat_id, "تم التحويل إلى الوضع اليدوي ✅\n"
+                       "من الآن، تصلك مسودة على الخاص بزرّي «نشر» و«تجاهل»، ولا يُنشر شيء بدون ضغطك.\n"
+                       "/auto للرجوع إلى التلقائي.")
+        common.log("المالك بدّل الوضع إلى manual")
+        return
+
+    if command == "/status":
+        reply(chat_id, status_text(state))
+        return
+
+    if command in ("/start", "/help"):
+        reply(chat_id, HELP_TEXT)
+        return
+
+    reply(chat_id, "ما فهمت الأمر.\n\n" + HELP_TEXT)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="معالجة أوامر المالك وأزرار النشر والتجاهل")
+    parser.add_argument("--config", default=None)
+    parser.add_argument("--state", default=None)
+    args = parser.parse_args()
+
+    common.load_config(args.config)  # تحقق مبكر من صحة الإعداد
+    state = common.load_state(args.state)
+    owner = common.owner_chat_id()
+
+    offset = int(state.get("offset") or 0)
+    handled = 0
+    for _ in range(5):
+        updates = common.telegram("getUpdates", {
+            "offset": offset,
+            "timeout": 0,
+            "limit": 50,
+            "allowed_updates": ["callback_query", "message"],
+        })
+        if not updates:
+            break
+        for update in updates:
+            update_id = int(update.get("update_id", 0))
+            offset = max(offset, update_id + 1)
+            if "callback_query" in update:
+                handle_callback(update["callback_query"], state, owner)
+                handled += 1
+            elif "message" in update:
+                handle_message(update["message"], state, owner)
+                handled += 1
+
+    state["offset"] = offset
+    state["last_publish_run"] = common.now_iso()
+    common.prune_state(state)
+    common.save_state(state, args.state)
+    common.log("انتهت الدورة: عولج %d تحديثاً، الوضع=%s، offset=%d." % (
+        handled, common.get_mode(state), offset))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except common.BotError as exc:
+        common.fail(str(exc))
