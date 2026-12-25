@@ -13,7 +13,7 @@
   "translation": {
     "enabled": true,
     "provider": "groq",
-    "model": "llama-3.3-70b-versatile",
+    "model": "openai/gpt-oss-120b",
     "timeout_seconds": 25,
     "max_chars": 3000,
     "on_failure": "source_with_note"
