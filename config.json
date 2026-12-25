@@ -2,7 +2,7 @@
   "_ملاحظة": "هذا الملف هو المكان الوحيد لتعديل المصادر والهاشتاغات والأوقات العامة. عدّل ثم احفظ، ولا حاجة لتغيير الكود.",
   "channel_name": "أخبار الذكاء الاصطناعي",
   "greeting": "مرحباً بكم من قناة Obsidian Vanguard",
-  "welcome_line": "أهلاً بكم في قناة {channel_name} — أخبار مختارة من المصادر الرسمية للشركات، بلا ضجيج ولا مبالغة.",
+  "welcome_line": "",
   "timezone": "Europe/Istanbul",
   "lookback_hours": 36,
   "max_items_per_feed": 25,
