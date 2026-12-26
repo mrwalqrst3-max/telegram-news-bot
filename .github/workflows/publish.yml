@@ -53,7 +53,7 @@ jobs:
         run: bash scripts/save_state.sh
 
       - name: إطلاق التشغيل التالي في السلسلة
-        if: always()
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHAIN: ${{ github.event.inputs.chain || 'true' }}
