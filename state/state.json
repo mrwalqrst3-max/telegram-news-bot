@@ -1,17 +1,5 @@
 {
-  "drafts": {
-    "2567d980c37281": {
-      "chars": 2199,
-      "link": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
-      "message_id": 6,
-      "provider": "mymemory",
-      "source": "Google Cloud",
-      "status": "drafted",
-      "text": "مرحباً بكم من قناة Obsidian Vanguard\n\n📰 الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud\n\nقم بتصحيح الثغرات الأمنية الشائعة (CVEs) في ساعات، وليس أسابيع. تعرّف على الكيفية التي سيجلب بها نظاما Google\nAntigravity وGemini القادمان على GDC تجربة مطور Agentic معزولة عن الشبكة داخل المحيط. المدونة السحابية الاتصال\nبقسم المبيعات البدء مجانًا المدونة السحابية الحلول والتقنية الذكاء الاصطناعي والتعلم الآلي إدارة واجهات برمجة\nالتطبيقات تطوير التطبيقات تحديث التطبيقات Chrome Enterprise الحوسبة الحاويات وKubernetes تحليلات البيانات\nقواعد البيانات DevOps وSRE الخرائط والبيانات الجغرافية المكانية الأمان الأمان والهوية معلومات التهديدات البنية…\n\n🔗 https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/\n\n#ذكاء_اصطناعي #أخبار_التقنية #تقنية #GoogleCloud",
-      "title": "الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud",
-      "ts": "2026-12-26T16:56:06+00:00"
-    }
-  },
+  "drafts": {},
   "items": {
     "2567d980c37281": {
       "channel_message_id": null,
@@ -20,7 +8,7 @@
       "message_id": 6,
       "provider": "mymemory",
       "source": "Google Cloud",
-      "status": "drafted",
+      "status": "ignored",
       "title": "الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud",
       "ts": "2026-12-26T16:56:06+00:00"
     },
@@ -35,7 +23,7 @@
     }
   },
   "last_draft_run": "2026-12-26T16:56:06+00:00",
-  "last_publish_run": "2026-12-26T17:04:34+00:00",
+  "last_publish_run": "2026-12-26T17:02:46+00:00",
   "mode": "manual",
   "offset": 436535187,
   "version": 1
