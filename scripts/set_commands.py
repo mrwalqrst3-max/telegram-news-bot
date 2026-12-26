@@ -60,7 +60,11 @@ def main():
         ("default", {"type": "default"}),
         ("owner chat %s" % owner_chat, {"type": "chat", "chat_id": owner_chat}),
     ):
-        got = common.telegram("getMyCommands", {"scope": scope})
+        try:
+            got = common.telegram("getMyCommands", {"scope": scope})
+        except common.BotError as exc:
+            common.log("تنبيه: تعذر التحقق من %s الآن (%s) — التسجيل نفسه تمّ." % (label, exc))
+            continue
         names = [c.get("command") for c in (got or [])]
         common.log("تحقق %s: %s" % (label, ", ".join(names) if names else "فارغ"))
     return 0
