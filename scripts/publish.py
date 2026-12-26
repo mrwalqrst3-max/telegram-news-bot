@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 import os
 import sys
 
@@ -195,27 +196,40 @@ def handle_message(message, state, owner):
     reply(chat_id, "ما فهمت الأمر.\n\n" + HELP_TEXT)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="معالجة أوامر المالك وأزرار النشر والتجاهل")
-    parser.add_argument("--config", default=None)
-    parser.add_argument("--state", default=None)
-    args = parser.parse_args()
-
-    common.load_config(args.config)  # تحقق مبكر من صحة الإعداد
-    state = common.load_state(args.state)
-    owner = common.owner_chat_id()
-
-    offset = int(state.get("offset") or 0)
+def drain(offset, state, owner, budget_seconds, persist):
+    """يسحب تحديثات تيليجرام ويعالجها. budget_seconds=0 يعني دورة واحدة سريعة."""
     handled = 0
-    for _ in range(5):
-        updates = common.telegram("getUpdates", {
-            "offset": offset,
-            "timeout": 0,
-            "limit": 50,
-            "allowed_updates": ["callback_query", "message"],
-        })
+    watch = budget_seconds > 0
+    deadline = time.monotonic() + budget_seconds
+    passes = 0
+    while True:
+        if watch:
+            if time.monotonic() >= deadline:
+                break
+            poll_timeout = 25
+        else:
+            if passes >= 5:
+                break
+            poll_timeout = 0
+        passes += 1
+        try:
+            updates = common.telegram("getUpdates", {
+                "offset": offset,
+                "timeout": poll_timeout,
+                "limit": 50,
+                "allowed_updates": ["callback_query", "message"],
+            }, timeout=poll_timeout + 15)
+        except common.BotError as exc:
+            if "409" in str(exc):
+                common.log("تعارض getUpdates: تشغيل آخر يقرأ نفس البوت. إعادة المحاولة بعد 5 ثوان.")
+                time.sleep(5)
+                continue
+            raise
         if not updates:
-            break
+            persist(offset)
+            if not watch:
+                break
+            continue
         for update in updates:
             update_id = int(update.get("update_id", 0))
             offset = max(offset, update_id + 1)
@@ -225,11 +239,36 @@ def main():
             elif "message" in update:
                 handle_message(update["message"], state, owner)
                 handled += 1
+        persist(offset)
+    return handled, offset
 
-    state["offset"] = offset
-    state["last_publish_run"] = common.now_iso()
-    common.prune_state(state)
-    common.save_state(state, args.state)
+
+def main():
+    parser = argparse.ArgumentParser(description="معالجة أوامر المالك وأزرار النشر والتجاهل")
+    parser.add_argument("--config", default=None)
+    parser.add_argument("--state", default=None)
+    parser.add_argument("--watch-minutes", type=float,
+                        default=float(os.environ.get("WATCH_MINUTES") or 0),
+                        help="المدة التي يظل فيها يستمع للأزرار قبل أن ينتهي (0 = دورة واحدة)")
+    args = parser.parse_args()
+
+    common.load_config(args.config)  # تحقق مبكر من صحة الإعداد
+    state = common.load_state(args.state)
+    owner = common.owner_chat_id()
+
+    offset = int(state.get("offset") or 0)
+
+    def persist(current_offset):
+        state["offset"] = current_offset
+        state["last_publish_run"] = common.now_iso()
+        common.prune_state(state)
+        common.save_state(state, args.state)
+
+    budget = max(0.0, args.watch_minutes * 60.0)
+    common.log("بدء المراقبة: %s" % ("%.0f دقيقة" % args.watch_minutes if budget else "دورة واحدة"))
+
+    handled, offset = drain(offset, state, owner, budget, persist)
+    persist(offset)
     common.log("انتهت الدورة: عولج %d تحديثاً، الوضع=%s، offset=%d." % (
         handled, common.get_mode(state), offset))
     return 0
@@ -238,5 +277,8 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except common.BotError as exc:
-        common.fail(str(exc))
+    except KeyboardInterrupt:
+        sys.exit(0)
+    except Exception as exc:  # noqa: BLE001
+        common.log("خطأ: %s" % exc)
+        sys.exit(1)
