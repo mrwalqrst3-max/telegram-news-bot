@@ -95,4 +95,22 @@ except common.BotError as e:
     msg = str(e)
     print('   error:', msg[:160])
     assert 'FAKE_TOKEN_abc' not in msg
+print('== 10) state merge keeps both sides')
+base = {'items': {'a': {'status': 'drafted'}}, 'drafts': {'a': {'status': 'drafted'}}, 'offset': 1, 'mode': 'manual'}
+mine = json.loads(json.dumps(base))
+mine['items']['a']['status'] = 'published'
+mine['drafts'].pop('a')
+mine['offset'] = 7
+other = json.loads(json.dumps(base))
+other['items']['b'] = {'status': 'drafted'}
+other['drafts']['b'] = {'status': 'drafted'}
+items, drafts, removed, fields = common._state_diff(base, mine)
+merged = common._apply_diff(other, mine, items, drafts, removed, fields)
+print('   items:', sorted(merged['items']), '| drafts:', sorted(merged['drafts']), '| offset:', merged['offset'])
+assert merged['items']['a']['status'] == 'published'
+assert merged['items']['b']['status'] == 'drafted'
+assert 'b' in merged['drafts'] and 'a' not in merged['drafts']
+assert merged['offset'] == 7
+
 print('\nALL TESTS PASSED')
+
