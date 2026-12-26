@@ -161,5 +161,47 @@ assert calls[-1] == 'mymemory' and item['translation_provider'] == 'mymemory'
 common._translate_gemini, common._translate_groq, common._translate_mymemory = saved
 print('   order:', calls)
 
+print('== 14) transient network retry in publish')
+publish.TRANSIENT_DELAY_SECONDS = 0
+tries = []
+def flaky(method, payload=None, timeout=30, token=None):
+    tries.append(method)
+    if len(tries) < 3:
+        raise common.BotError('تعذر الاتصال بتيليجرام (%s): <urlopen error [Errno 104] Connection reset by peer>' % method)
+    return []
+publish.common.telegram = flaky
+res = publish.telegram_retry('getUpdates', {'offset': 0}, retries=3)
+print('   transient attempts:', len(tries), '| result:', res)
+assert len(tries) == 3 and res == []
+
+tries.clear()
+def refused(method, payload=None, timeout=30, token=None):
+    tries.append(method)
+    raise common.BotError('تيليجرام رفض %s: 401 Unauthorized' % method)
+publish.common.telegram = refused
+try:
+    publish.telegram_retry('getUpdates', {'offset': 0}, retries=3)
+    raise AssertionError('كان يجب أن يفشل بلا إعادة محاولة')
+except common.BotError:
+    pass
+print('   non-transient attempts:', len(tries))
+assert len(tries) == 1
+
+tries.clear()
+def always_down(method, payload=None, timeout=30, token=None):
+    tries.append(method)
+    raise common.BotError('تعذر الاتصال بتيليجرام (%s): timed out' % method)
+publish.common.telegram = always_down
+try:
+    publish.telegram_retry('sendMessage', {'chat_id': 1, 'text': 'x'}, retries=3)
+    raise AssertionError('كان يجب أن يستسلم بعد 3 محاولات')
+except common.BotError:
+    pass
+print('   give-up attempts:', len(tries))
+assert len(tries) == 3
+publish.common.telegram = fake
+publish.TRANSIENT_DELAY_SECONDS = 5
+
 print('\nALL TESTS PASSED')
+
 
