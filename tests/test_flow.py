@@ -127,5 +127,15 @@ assert all(len(c.encode('utf-8')) <= common.MYMEMORY_MAX_BYTES for c in chunks)
 assert ' '.join(chunks).replace(' ', '') == long_text.replace(' ', '')
 assert common._mm_chunks('') == []
 
+print('== 12) nav stripping')
+junk = ("Cloud Blog | Contact Sales | Get started for free\n"
+        "Cloud Blog Solutions & Technology AI & Machine Learning Chrome Enterprise Compute Containers\n"
+        "Our new sandbox runs a full stack in about 45 minutes and keeps the data on your network.")
+clean = common.strip_nav(junk)
+print('   kept:', clean)
+assert 'Contact Sales' not in clean
+assert 'Chrome Enterprise' not in clean
+assert 'sandbox' in clean
+
 print('\nALL TESTS PASSED')
 
