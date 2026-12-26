@@ -137,5 +137,29 @@ assert 'Contact Sales' not in clean
 assert 'Chrome Enterprise' not in clean
 assert 'sandbox' in clean
 
+print('== 13) provider order: gemini, then groq, then mymemory')
+calls = []
+def fake_gemini(title, summary, settings):
+    calls.append('gemini'); return 'عنوان', 'ملخص'
+def fake_groq(title, summary, settings):
+    calls.append('groq'); return 'عنوان', 'ملخص'
+def fake_mm(title, summary, timeout):
+    calls.append('mymemory'); return 'عنوان', 'ملخص', 10
+saved = (common._translate_gemini, common._translate_groq, common._translate_mymemory)
+common._translate_gemini, common._translate_groq, common._translate_mymemory = fake_gemini, fake_groq, fake_mm
+item = {'title': 'Hello', 'summary': 'World'}
+os.environ['GEMINI_API_KEY'] = 'x'
+common.translate_item(item, {'translation': {}})
+assert calls[-1] == 'gemini' and item['translation_provider'] == 'gemini'
+del os.environ['GEMINI_API_KEY']
+os.environ['GROQ_API_KEY'] = 'x'
+common.translate_item(item, {'translation': {}})
+assert calls[-1] == 'groq'
+del os.environ['GROQ_API_KEY']
+common.translate_item(item, {'translation': {}})
+assert calls[-1] == 'mymemory' and item['translation_provider'] == 'mymemory'
+common._translate_gemini, common._translate_groq, common._translate_mymemory = saved
+print('   order:', calls)
+
 print('\nALL TESTS PASSED')
 
