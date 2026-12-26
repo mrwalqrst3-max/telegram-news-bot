@@ -485,7 +485,7 @@ def translate_item(item, cfg):
     body = {
         "model": model,
         "temperature": 0.2,
-        "max_tokens": 900,
+        "max_tokens": 3000,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": TRANSLATION_PROMPT},
@@ -666,3 +666,4 @@ def local_time(dt):
 def fail(message, code=1):
     print("خطأ: " + message, file=sys.stderr, flush=True)
     sys.exit(code)
+
