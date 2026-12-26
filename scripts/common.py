@@ -16,6 +16,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from datetime import datetime, timedelta, timezone
@@ -473,22 +474,106 @@ def _parse_json_reply(content):
     raise BotError("رد Groq ليس JSON صالحاً")
 
 
-def translate_item(item, cfg):
-    """يترجم عنوان الخبر ومقتطفه إلى العربية عبر Groq. يرفع BotError عند أي فشل."""
-    settings = cfg.get("translation") or {}
+MYMEMORY_URL = "https://api.mymemory.translated.net/get"
+MYMEMORY_MAX_BYTES = 450  # الحد عند الخدمة 500 بايت للطلب الواحد
+
+
+def _has_arabic(text):
+    return any("\u0600" <= ch <= "\u06ff" for ch in str(text or ""))
+
+
+def _mm_chunks(text, limit=MYMEMORY_MAX_BYTES):
+    """يقسّم النص إلى قطع لا تتجاوز حد البايتات، ويفضّل نهايات الجمل."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    chunks, current = [], ""
+    for piece in re.split(r"(?<=[.!?])\s+", text):
+        candidate = (current + " " + piece).strip() if current else piece
+        if len(candidate.encode("utf-8")) <= limit:
+            current = candidate
+            continue
+        if current:
+            chunks.append(current)
+            current = ""
+        while len(piece.encode("utf-8")) > limit:
+            cut = limit
+            while cut > 0 and len(piece[:cut].encode("utf-8")) > limit:
+                cut -= 1
+            chunks.append(piece[:cut].strip())
+            piece = piece[cut:].strip()
+        current = piece
+    if current:
+        chunks.append(current)
+    return [c for c in chunks if c]
+
+
+def _mm_request(text, timeout):
+    params = urllib.parse.urlencode({"q": text, "langpair": "en|ar"})
+    req = urllib.request.Request(MYMEMORY_URL + "?" + params, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def _mm_translate(text, timeout):
+    """ترجمة قطعة واحدة عبر MyMemory، مع إعادة محاولة واحدة عند 429/5xx."""
+    last_error = None
+    for attempt in (1, 2):
+        try:
+            data = _mm_request(text, timeout)
+        except urllib.error.HTTPError as exc:
+            last_error = "HTTP %s" % exc.code
+            if exc.code in (429, 500, 502, 503, 504) and attempt == 1:
+                time.sleep(3)
+                continue
+            raise BotError("MyMemory رفض الطلب (%s)" % last_error)
+        except Exception as exc:  # noqa: BLE001
+            last_error = type(exc).__name__
+            if attempt == 1:
+                time.sleep(3)
+                continue
+            raise BotError("تعذر الوصول إلى MyMemory (%s)" % last_error)
+
+        status = data.get("responseStatus")
+        details = str(data.get("responseDetails") or "")
+        if data.get("quotaFinished") or (status and int(status) != 200):
+            if "MYMEMORY WARNING" in details.upper() or data.get("quotaFinished"):
+                raise BotError("انتهت حصة MyMemory المجانية لهذا اليوم")
+            raise BotError("MyMemory ردّ بخطأ (%s)" % (status or "؟"))
+        out = html_mod.unescape(str((data.get("responseData") or {}).get("translatedText") or "")).strip()
+        if not out:
+            raise BotError("MyMemory رجع ترجمة فارغة")
+        if not _has_arabic(out):
+            raise BotError("MyMemory رجع نصاً بلا عربية")
+        return out
+    raise BotError("تعذر الوصول إلى MyMemory (%s)" % last_error)
+
+
+def _translate_mymemory(title, summary, timeout):
+    """ترجمة احتياطية بلا مفتاح. يعيد (العنوان، الملخص، عدد الأحرف)."""
+    title_out = _mm_translate(title, timeout) if title else ""
+    summary_out = ""
+    if summary:
+        parts = []
+        for chunk in _mm_chunks(summary):
+            parts.append(_mm_translate(chunk, timeout))
+        summary_out = " ".join(parts).strip()
+    if not title_out and not summary_out:
+        raise BotError("لا يوجد نص لترجمته")
+    used = len(title) + len(summary)
+    return title_out, summary_out, used
+
+
+def _translate_groq(title, summary, settings):
+    """الترجمة عبر Groq. يعيد (العنوان، الملخص)."""
     model = settings.get("model") or "openai/gpt-oss-120b"
     timeout = int(settings.get("timeout_seconds") or 25)
     max_chars = int(settings.get("max_chars") or 3000)
-
-    title = re.sub(r"\s+", " ", item.get("title", "")).strip()
-    summary = re.sub(r"\s+", " ", item.get("summary", "")).strip()
-    if not title and not summary:
-        raise BotError("لا يوجد نص لترجمته")
-
     body = {
         "model": model,
         "temperature": 0.2,
-        "max_tokens": 900,
+        "max_tokens": 3000,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": TRANSLATION_PROMPT},
@@ -503,18 +588,61 @@ def translate_item(item, cfg):
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
-
     result = _groq_post(body, headers, timeout)
     try:
         content = result["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
         raise BotError("رد Groq غير مفهوم")
-
     data = _parse_json_reply(content)
     new_title = (data.get("title") or "").strip()
     new_summary = (data.get("summary") or "").strip()
     if not new_title:
         raise BotError("ترجمة العنوان رجعت فارغة")
+    return new_title, new_summary
+
+
+def translate_item(item, cfg):
+    """يترجم عنوان الخبر ومقتطفه إلى العربية.
+
+    السلسلة: Groq إن وُجد مفتاحه، ثم MyMemory المجانية بلا مفتاح، ثم خطأ
+    (فيتولى المنادي إرسال النص الأصلي مع سطر التنبيه).
+    """
+    settings = cfg.get("translation") or {}
+    timeout = int(settings.get("timeout_seconds") or 25)
+
+    title = re.sub(r"\s+", " ", item.get("title", "")).strip()
+    summary = re.sub(r"\s+", " ", item.get("summary", "")).strip()
+    if not title and not summary:
+        raise BotError("لا يوجد نص لترجمته")
+
+    problems = []
+    new_title = new_summary = ""
+    provider = ""
+    chars = 0
+
+    if os.environ.get("GROQ_API_KEY", "").strip():
+        try:
+            new_title, new_summary = _translate_groq(title, summary, settings)
+            provider = "groq"
+            chars = len(title) + len(summary)
+        except BotError as exc:
+            problems.append("Groq: %s" % exc)
+    else:
+        problems.append("Groq: لا يوجد مفتاح")
+
+    if not provider:
+        try:
+            new_title, new_summary, chars = _translate_mymemory(title, summary, timeout)
+            provider = "mymemory"
+        except BotError as exc:
+            problems.append("MyMemory: %s" % exc)
+            raise BotError(" | ".join(problems))
+
+    if not new_title:
+        raise BotError("ترجمة العنوان رجعت فارغة")
+    if problems:
+        log("تنبيه: %s" % " | ".join(problems))
+    log("الترجمة عبر %s (%d حرفاً)." % (provider, chars))
 
     item["title_source"] = title
     item["summary_source"] = summary
@@ -522,6 +650,8 @@ def translate_item(item, cfg):
     if new_summary:
         item["summary"] = new_summary
     item["translated"] = True
+    item["translation_provider"] = provider
+    item["translation_chars"] = chars
     return item
 
 

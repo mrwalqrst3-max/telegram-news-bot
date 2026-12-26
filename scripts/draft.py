@@ -62,6 +62,8 @@ def record(state, item, post, status, message_id=None, channel_message_id=None):
         "link": item.get("link", ""),
         "message_id": message_id,
         "channel_message_id": channel_message_id,
+        "provider": item.get("translation_provider") or "",
+        "chars": item.get("translation_chars") or 0,
     }
     if status != "published":
         state.setdefault("drafts", {})[item["key"]] = {
@@ -72,6 +74,8 @@ def record(state, item, post, status, message_id=None, channel_message_id=None):
             "source": item.get("source", ""),
             "link": item.get("link", ""),
             "message_id": message_id,
+            "provider": item.get("translation_provider") or "",
+            "chars": item.get("translation_chars") or 0,
         }
 
 
