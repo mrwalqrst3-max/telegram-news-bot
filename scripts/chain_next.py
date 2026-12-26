@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import common  # noqa: E402
 
-MAX_CHAIN = 24
+MAX_CHAIN = 200
 
 
 def main():
