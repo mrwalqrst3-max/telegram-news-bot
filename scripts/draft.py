@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -104,6 +105,7 @@ def main():
     dry_run = args.dry_run or os.environ.get("DRY_RUN") == "1"
     cfg = common.load_config(args.config)
     state = common.load_state(args.state)
+    baseline = copy.deepcopy(state)
     mode = common.get_mode(state)
     now = datetime.now(timezone.utc)
     common.log("الوضع الحالي: %s" % ("تلقائي" if mode == "auto" else "يدوي"))
@@ -159,7 +161,7 @@ def main():
                 pass
         state["last_draft_run"] = common.now_iso()
         common.prune_state(state)
-        common.save_state(state, args.state)
+        common.save_state_merged(state, baseline, args.state)
         return 0
 
     header = "📝 مسودة جاهزة للنشر على القناة\nالمصدر: %s\nالوقت: %s\n\n" % (
@@ -176,7 +178,7 @@ def main():
     record(state, best, post, "drafted", message_id=result.get("message_id"))
     state["last_draft_run"] = common.now_iso()
     common.prune_state(state)
-    common.save_state(state, args.state)
+    common.save_state_merged(state, baseline, args.state)
     common.log("أُرسلت المسودة إلى المالك (message_id=%s)." % result.get("message_id"))
     return 0
 
@@ -186,3 +188,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except common.BotError as exc:
         common.fail(str(exc))
+

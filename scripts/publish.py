@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import time
 import os
 import sys
@@ -21,6 +22,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import common  # noqa: E402
+
+YIELD_CHECK_SECONDS = 60
 
 HELP_TEXT = (
     "أوامر البوت:\n"
@@ -201,11 +204,17 @@ def drain(offset, state, owner, budget_seconds, persist):
     handled = 0
     watch = budget_seconds > 0
     deadline = time.monotonic() + budget_seconds
+    last_yield_check = time.monotonic()
     passes = 0
     while True:
         if watch:
             if time.monotonic() >= deadline:
                 break
+            if time.monotonic() - last_yield_check >= YIELD_CHECK_SECONDS:
+                last_yield_check = time.monotonic()
+                if common.draft_run_waiting():
+                    common.log("في تشغيل draft في الانتظار: إنهاء الجلسة ليسرع بدءه.")
+                    break
             poll_timeout = 25
         else:
             if passes >= 5:
@@ -254,15 +263,20 @@ def main():
 
     common.load_config(args.config)  # تحقق مبكر من صحة الإعداد
     state = common.load_state(args.state)
+    baseline = copy.deepcopy(state)
     owner = common.owner_chat_id()
 
     offset = int(state.get("offset") or 0)
 
     def persist(current_offset):
+        nonlocal baseline
         state["offset"] = current_offset
         state["last_publish_run"] = common.now_iso()
         common.prune_state(state)
-        common.save_state(state, args.state)
+        try:
+            baseline = common.save_state_merged(state, baseline, args.state)
+        except common.BotError as exc:
+            common.log("تنبيه: %s" % exc)
 
     budget = max(0.0, args.watch_minutes * 60.0)
     common.log("بدء المراقبة: %s" % ("%.0f دقيقة" % args.watch_minutes if budget else "دورة واحدة"))
@@ -282,3 +296,4 @@ if __name__ == "__main__":
     except Exception as exc:  # noqa: BLE001
         common.log("خطأ: %s" % exc)
         sys.exit(1)
+

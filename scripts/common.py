@@ -4,14 +4,17 @@
 """
 from __future__ import annotations
 
+import copy
 import gzip
 import hashlib
 import html as html_mod
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import zlib
@@ -485,7 +488,7 @@ def translate_item(item, cfg):
     body = {
         "model": model,
         "temperature": 0.2,
-        "max_tokens": 3000,
+        "max_tokens": 900,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": TRANSLATION_PROMPT},
@@ -643,6 +646,187 @@ def save_state(state, path=None):
         json.dump(state, fh, ensure_ascii=False, indent=2, sort_keys=True)
         fh.write("\n")
     os.replace(tmp, path)
+
+
+# ------------------------------------------------ الحالة في المستودع (دمج آمن)
+
+def in_actions():
+    """هل نعمل داخل GitHub Actions؟"""
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def _branch():
+    return os.environ.get("GITHUB_REF_NAME") or "main"
+
+
+def _git(args, timeout=90):
+    """ينفّذ أمر git. لا يطبع أي مخرجات قد تحوي أسراراً."""
+    try:
+        proc = subprocess.run(["git"] + args, cwd=ROOT, capture_output=True,
+                              text=True, timeout=timeout)
+    except Exception as exc:  # noqa: BLE001
+        return False, str(exc)
+    out = ((proc.stdout or "") + (proc.stderr or "")).strip()
+    return proc.returncode == 0, out
+
+
+def _sync_from_remote():
+    """يجيب أحدث نسخة من الفرع. في Actions فقط، ويُرجع False عند الفشل."""
+    if not in_actions():
+        return True
+    ok, out = _git(["fetch", "--quiet", "origin", _branch()])
+    if not ok:
+        log("تنبيه: تعذر جلب أحدث حالة من الفرع (%s)." % out[:200])
+        return False
+    ok, out = _git(["reset", "--hard", "--quiet", "FETCH_HEAD"])
+    if not ok:
+        log("تنبيه: تعذر تحديث نسخة العمل (%s)." % out[:200])
+        return False
+    return True
+
+
+def _commit_and_push(path):
+    rel = os.path.relpath(path, ROOT)
+    _git(["config", "user.name", "news-bot"])
+    _git(["config", "user.email", "actions@users.noreply.github.com"])
+    ok, _ = _git(["add", rel])
+    if not ok:
+        return False
+    ok, _ = _git(["diff", "--cached", "--quiet"])
+    if ok:
+        return True  # لا شيء جديد
+    ok, out = _git(["commit", "--quiet", "-m",
+                    "chore(state): تحديث حالة النشر [skip ci]"])
+    if not ok:
+        log("تنبيه: تعذر تثبيت الحالة (%s)." % out[:200])
+        return False
+    ok, out = _git(["push", "--quiet", "origin", "HEAD:%s" % _branch()])
+    if not ok:
+        log("تنبيه: تعذر دفع الحالة إلى الفرع (%s)." % out[:200])
+    return ok
+
+
+def _state_diff(base, cur):
+    """ما الذي غيّرته هذه العملية مقارنة بالنسخة التي بدأت منها؟"""
+    base_items = base.get("items") or {}
+    cur_items = cur.get("items") or {}
+    base_drafts = base.get("drafts") or {}
+    cur_drafts = cur.get("drafts") or {}
+    items = {k for k, v in cur_items.items() if base_items.get(k) != v}
+    drafts = {k for k, v in cur_drafts.items() if base_drafts.get(k) != v}
+    removed = set(base_drafts) - set(cur_drafts)
+    fields = {k for k, v in cur.items()
+              if not isinstance(v, dict) and base.get(k) != v}
+    return items, drafts, removed, fields
+
+
+def _apply_diff(base, cur, items, drafts, removed, fields):
+    for key in items:
+        value = (cur.get("items") or {}).get(key)
+        if value is not None:
+            base.setdefault("items", {})[key] = value
+    for key in drafts:
+        value = (cur.get("drafts") or {}).get(key)
+        if value is not None:
+            base.setdefault("drafts", {})[key] = value
+    for key in removed:
+        base.setdefault("drafts", {}).pop(key, None)
+    for name in fields:
+        if name in cur:
+            base[name] = cur[name]
+    return base
+
+
+def save_state_merged(state, baseline, path=None, attempts=4):
+    """يحفظ الحالة بعد دمج تغييرات هذه العملية في أحدث نسخة من الفرع.
+
+    الغرض: لو اشتغلت عمليتان في نفس الوقت (مسودة وقراءة أزرار) لا يضيع سجل
+    مسودة ولا يعود خبر منشور للظهور. يعيد النسخة المدمجة لتُستخدم أساساً
+    للمقارنة في المرة القادمة.
+    """
+    path = path or STATE_PATH
+    if not in_actions():
+        save_state(state, path)
+        return copy.deepcopy(state)
+
+    items, drafts, removed, fields = _state_diff(baseline, state)
+    for attempt in range(1, attempts + 1):
+        _sync_from_remote()
+        fresh = load_state(path)
+        merged = _apply_diff(fresh, state, items, drafts, removed, fields)
+        prune_state(merged)
+        save_state(merged, path)
+        if _commit_and_push(path):
+            state.clear()
+            state.update(merged)
+            return copy.deepcopy(merged)
+        log("تعارض عند حفظ الحالة، إعادة المحاولة (%d/%d)." % (attempt, attempts))
+        time.sleep(3)
+    raise BotError("تعذر حفظ الحالة في الفرع بعد %d محاولات" % attempts)
+
+
+# ------------------------------------------------ GitHub API (بلا طباعة أي سر)
+
+def github_api(path, method="GET", payload=None, timeout=25):
+    """نداء GitHub API بهوية التشغيل. لا يُطبع التوكن في أي حال."""
+    token = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not token or not repo:
+        return None
+    url = "https://api.github.com/repos/%s/%s" % (repo, path.lstrip("/"))
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": USER_AGENT,
+        "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8", "replace")
+        return json.loads(body) if body.strip() else {}
+    except urllib.error.HTTPError as exc:
+        log("تنبيه: GitHub API رفض الطلب (HTTP %s) على %s." % (exc.code, path))
+        return None
+    except Exception as exc:  # noqa: BLE001
+        log("تنبيه: تعذر الوصول إلى GitHub API (%s)." % type(exc).__name__)
+        return None
+
+
+def draft_run_waiting():
+    """هل يوجد تشغيل draft في الانتظار؟ publish ينهي جلسته ليسرع بدءه."""
+    data = github_api("actions/workflows/draft.yml/runs?status=queued&per_page=1")
+    if not data:
+        return False
+    try:
+        return int(data.get("total_count") or 0) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def queued_publish_runs():
+    """عدد تشغيلات publish المنتظرة. None يعني تعذر الفحص."""
+    data = github_api("actions/workflows/publish.yml/runs?status=queued&per_page=5")
+    if data is None:
+        return None
+    try:
+        return int(data.get("total_count") or 0)
+    except (TypeError, ValueError):
+        return None
+
+
+def dispatch_publish(watch_minutes, chain_count):
+    """يطلق التشغيل التالي في سلسلة publish."""
+    data = github_api("actions/workflows/publish.yml/dispatches", method="POST", payload={
+        "ref": _branch(),
+        "inputs": {
+            "watch_minutes": str(watch_minutes),
+            "chain": "true",
+            "chain_count": str(chain_count),
+        },
+    })
+    return data is not None
 
 
 def prune_state(state, days=45):
