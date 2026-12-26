@@ -623,6 +623,67 @@ def _translate_mymemory(title, summary, timeout):
     return title_out, summary_out, used
 
 
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+GEMINI_DEFAULT_MODEL = "gemini-helium"
+
+
+def gemini_api_key():
+    value = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not value:
+        raise BotError("المتغير GEMINI_API_KEY غير موجود في البيئة")
+    return value
+
+
+def _translate_gemini(title, summary, settings):
+    """الترجمة عبر Gemini API (generateContent). يعيد (العنوان، الملخص)."""
+    model = settings.get("gemini_model") or GEMINI_DEFAULT_MODEL
+    timeout = int(settings.get("timeout_seconds") or 25)
+    max_chars = int(settings.get("max_chars") or 3000)
+    body = {
+        "systemInstruction": {"parts": [{"text": TRANSLATION_PROMPT}]},
+        "contents": [{
+            "role": "user",
+            "parts": [{"text": json.dumps(
+                {"title": title, "summary": summary[:max_chars]}, ensure_ascii=False)}],
+        }],
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 2048,
+            "responseMimeType": "application/json",
+        },
+    }
+    req = urllib.request.Request(
+        GEMINI_URL % urllib.parse.quote(model),
+        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "x-goog-api-key": gemini_api_key(),
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        raise BotError("Gemini رفض الطلب (HTTP %s)" % exc.code)
+    except Exception as exc:  # noqa: BLE001
+        raise BotError("تعذر الوصول إلى Gemini (%s)" % type(exc).__name__)
+
+    try:
+        parts = data["candidates"][0]["content"]["parts"]
+        text = "".join(p.get("text", "") for p in parts)
+    except (KeyError, IndexError, TypeError):
+        raise BotError("رد Gemini غير مفهوم")
+    parsed = _parse_json_reply(text)
+    new_title = (parsed.get("title") or "").strip()
+    new_summary = (parsed.get("summary") or "").strip()
+    if not new_title:
+        raise BotError("ترجمة Gemini رجعت فارغة")
+    return new_title, new_summary
+
+
 def _translate_groq(title, summary, settings):
     """الترجمة عبر Groq. يعيد (العنوان، الملخص)."""
     model = settings.get("model") or "openai/gpt-oss-120b"
@@ -678,14 +739,24 @@ def translate_item(item, cfg):
     provider = ""
     chars = 0
 
-    if os.environ.get("GROQ_API_KEY", "").strip():
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        try:
+            new_title, new_summary = _translate_gemini(title, summary, settings)
+            provider = "gemini"
+            chars = len(title) + len(summary)
+        except BotError as exc:
+            problems.append("Gemini: %s" % exc)
+    else:
+        problems.append("Gemini: لا يوجد مفتاح")
+
+    if not provider and os.environ.get("GROQ_API_KEY", "").strip():
         try:
             new_title, new_summary = _translate_groq(title, summary, settings)
             provider = "groq"
             chars = len(title) + len(summary)
         except BotError as exc:
             problems.append("Groq: %s" % exc)
-    else:
+    elif not provider:
         problems.append("Groq: لا يوجد مفتاح")
 
     if not provider:
