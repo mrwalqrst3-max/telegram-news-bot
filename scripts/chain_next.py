@@ -36,6 +36,10 @@ def main():
         common.log("توقف السلسلة: %d تشغيلاً متتالياً بلا توقف. الجدولة الساعية ستكمل." % count)
         return 0
 
+    if common.draft_run_waiting():
+        common.log("في تشغيل draft في الانتظار: لن تُطلق السلسلة حتى يبدأ.")
+        return 0
+
     queued = common.queued_publish_runs()
     if queued is None:
         common.log("تنبيه: تعذر فحص طابور التشغيلات، لن تُطلق السلسلة الآن.")

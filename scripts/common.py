@@ -148,6 +148,64 @@ def clean_html(text):
     return _collapse(html_mod.unescape(out))
 
 
+_NAV_MARKS = re.compile(r"[|›»•·]")
+_NAV_BLOCK = re.compile(r"(cookie|privacy policy|subscribe|newsletter|sign in|log in|contact sales|"
+                        r"get started|terms of service|all rights reserved|skip to content)", re.I)
+
+
+def _looks_like_nav(seg):
+    """هل هذا المقطع قائمة تنقّل من موقع، وليس جملة؟
+
+    قوائم المواقع تبدأ بعناوين بأحرف كبيرة بلا علامة نهاية جملة، مثل:
+    "Contact sales Get started for free Application Modernization ...".
+    """
+    words = seg.split()
+    if len(words) < 6:
+        return False
+    head = words[:15]
+    caps = sum(1 for w in head if w[:1].isupper())
+    if caps >= 6 and not re.search(r"[.!?؟]", " ".join(head)):
+        return True
+    return seg.count("&") >= 3
+
+
+def strip_nav(text):
+    """يرمي كتل التنقّل والقوائم من نص الصفحة، ويقف عند أول كتلة بعد محتوى."""
+    kept = []
+    for seg in _sentences(text):
+        seg = seg.strip()
+        if not seg:
+            continue
+        if _looks_like_nav(seg):
+            if kept:
+                break
+            continue
+        terminal = bool(re.search(r"[.!?؟]\s*$", seg))
+        if not terminal:
+            if len(seg.split()) < 6:
+                continue  # عنوان قسم أو زر في قائمة تنقّل
+            if "|" in seg or _NAV_BLOCK.search(seg):
+                continue  # صف تنقّل أو نص دعائي متكرر
+            if len(seg) < 25:
+                continue
+        kept.append(seg)
+    return " ".join(kept)
+
+
+def trim_summary(text, limit=700):
+    """يأخذ جملاً كاملة حتى الحد، بدل قطع الجملة في منتصفها."""
+    text = str(text or "").strip()
+    if len(text) <= limit:
+        return text
+    out = ""
+    for seg in _sentences(text):
+        candidate = (out + " " + seg).strip() if out else seg
+        if len(candidate) > limit:
+            break
+        out = candidate
+    return out or text[:limit]
+
+
 def _sentences(text):
     text = _collapse(text)
     out = []
@@ -924,26 +982,26 @@ def github_api(path, method="GET", payload=None, timeout=25):
         return None
 
 
+PENDING_STATES = ("pending", "queued", "waiting", "requested")
+
+
+def _waiting_runs(workflow):
+    """عدد تشغيلات سير معيّن المنتظرة في الطابور. None يعني تعذر الفحص."""
+    data = github_api("actions/workflows/%s/runs?per_page=10" % workflow)
+    if data is None:
+        return None
+    runs = data.get("workflow_runs") or []
+    return sum(1 for r in runs if str(r.get("status") or "") in PENDING_STATES)
+
+
 def draft_run_waiting():
     """هل يوجد تشغيل draft في الانتظار؟ publish ينهي جلسته ليسرع بدءه."""
-    data = github_api("actions/workflows/draft.yml/runs?status=queued&per_page=1")
-    if not data:
-        return False
-    try:
-        return int(data.get("total_count") or 0) > 0
-    except (TypeError, ValueError):
-        return False
+    return bool(_waiting_runs("draft.yml"))
 
 
 def queued_publish_runs():
     """عدد تشغيلات publish المنتظرة. None يعني تعذر الفحص."""
-    data = github_api("actions/workflows/publish.yml/runs?status=queued&per_page=5")
-    if data is None:
-        return None
-    try:
-        return int(data.get("total_count") or 0)
-    except (TypeError, ValueError):
-        return None
+    return _waiting_runs("publish.yml")
 
 
 def dispatch_publish(watch_minutes, chain_count):

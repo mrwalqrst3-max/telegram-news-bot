@@ -127,6 +127,10 @@ def main():
     if cfg.get("enrich_from_page", True):
         best = common.enrich_item(best)
 
+    if best.get("summary"):
+        limit = int(cfg.get("summary_max_chars", 700))
+        best["summary"] = common.trim_summary(common.strip_nav(best["summary"]), limit)
+
     translated = True
     if (cfg.get("translation") or {}).get("enabled"):
         try:
