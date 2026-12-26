@@ -16,8 +16,10 @@ on:
 permissions:
   contents: write
 
+# مجموعة منفصلة عن publish حتى لا تنتظر المسودة جلسة استماع الأزرار.
+# تزامن الكتابة على state آمن عبر save_state_merged (دمج لا يستبدل).
 concurrency:
-  group: news-bot-state
+  group: news-bot-draft
   cancel-in-progress: false
 
 jobs:
@@ -45,3 +47,4 @@ jobs:
       - name: حفظ الحالة في المستودع
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: bash scripts/save_state.sh
+
