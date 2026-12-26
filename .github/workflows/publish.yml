@@ -1,8 +1,9 @@
 name: publish-on-approval
 
-# كل ساعة: يفتح جلسة استماع 50 دقيقة ويقرأ أزرار «نشر» و«تجاهل» وينفّذها.
+# يقرأ أزرار «نشر» و«تجاهل» وأوامر المالك وينفّذها.
+# الاستماع متواصل: كل جلسة تستمع 50 دقيقة ثم تُطلق الجلسة التالية بنفسها (السلسلة)،
+# لأن GitHub يؤخّر التشغيلات المجدولة ساعات أحياناً. cron كل ساعة شبكة أمان فقط.
 on:
-  # تشغيل واحد كل ساعة (الدقيقة 7 لتجنب ازدحام الدقيقة صفر)، والوظيفة نفسها تستمع 50 دقيقة.
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
@@ -10,9 +11,16 @@ on:
       watch_minutes:
         description: 'مدة الاستماع بالدقائق (الافتراضي 50)'
         default: '50'
+      chain:
+        description: 'إطلاق التشغيل التالي بعد هذه النافذة (true/false)'
+        default: 'true'
+      chain_count:
+        description: 'عدّاد السلسلة (تلقائي)'
+        default: '0'
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: news-bot-state
@@ -21,7 +29,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +44,19 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WATCH_MINUTES: ${{ github.event.inputs.watch_minutes || '50' }}
         run: python3 scripts/publish.py
 
       - name: حفظ الحالة في المستودع
+        if: always()
         run: bash scripts/save_state.sh
+
+      - name: إطلاق التشغيل التالي في السلسلة
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHAIN: ${{ github.event.inputs.chain || 'true' }}
+          CHAIN_COUNT: ${{ github.event.inputs.chain_count || '0' }}
+          WATCH_MINUTES: ${{ github.event.inputs.watch_minutes || '50' }}
+        run: python3 scripts/chain_next.py
