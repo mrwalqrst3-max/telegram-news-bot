@@ -4,7 +4,7 @@
   "greeting": "مرحباً بكم من قناة Obsidian Vanguard",
   "welcome_line": "",
   "timezone": "Europe/Istanbul",
-  "lookback_hours": 36,
+  "lookback_hours": 96,
   "max_items_per_feed": 25,
   "summary_min_lines": 3,
   "summary_max_lines": 5,
