@@ -19,6 +19,12 @@ common.telegram = fake
 draft.common.telegram = fake
 publish.common.telegram = fake
 
+# بلا شبكة: الترجمة تفشل عمداً في الاختبار (نفس سلوك غياب المفتاح والخدمة)
+def _no_translate(item, cfg):
+    raise common.BotError('اختبار بلا شبكة')
+common.translate_item = _no_translate
+draft.common.translate_item = _no_translate
+
 print('== 1) manual: draft to owner with buttons')
 sys.argv = ['draft.py']
 rc = draft.main()
@@ -111,6 +117,15 @@ assert merged['items']['a']['status'] == 'published'
 assert merged['items']['b']['status'] == 'drafted'
 assert 'b' in merged['drafts'] and 'a' not in merged['drafts']
 assert merged['offset'] == 7
+
+print('== 11) translation fallback helpers')
+assert common._has_arabic('مرحبا') and not common._has_arabic('hello')
+long_text = ('This is a sentence about a model. ' * 30).strip()
+chunks = common._mm_chunks(long_text)
+print('   chunks:', len(chunks), '| max bytes:', max(len(c.encode('utf-8')) for c in chunks))
+assert all(len(c.encode('utf-8')) <= common.MYMEMORY_MAX_BYTES for c in chunks)
+assert ' '.join(chunks).replace(' ', '') == long_text.replace(' ', '')
+assert common._mm_chunks('') == []
 
 print('\nALL TESTS PASSED')
 
