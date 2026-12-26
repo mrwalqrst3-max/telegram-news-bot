@@ -486,6 +486,17 @@ def groq_api_key():
     return value
 
 
+def _http_error_detail(exc, limit=180):
+    """رسالة الخطأ من الخدمة، مقصوصة ومنزوعة أي توكن، للتشخيص فقط."""
+    try:
+        raw = exc.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return "بلا تفاصيل"
+    raw = re.sub(r"(sk-|gsk_)[A-Za-z0-9_\-]+", "***", raw)
+    raw = re.sub(r"\s+", " ", raw).strip()
+    return raw[:limit] or "بلا تفاصيل"
+
+
 def _groq_post(body, headers, timeout):
     """ينادي Groq. إذا رفض الموديل response_format يعيد المحاولة بدونه."""
     def call(payload):
@@ -501,16 +512,17 @@ def _groq_post(body, headers, timeout):
     try:
         return call(body)
     except urllib.error.HTTPError as exc:
+        detail = _http_error_detail(exc)
         if exc.code in (400, 404, 422) and "response_format" in body:
             alt = dict(body)
             alt.pop("response_format", None)
             try:
                 return call(alt)
             except urllib.error.HTTPError as exc2:
-                raise BotError("Groq رفض الطلب (HTTP %s)" % exc2.code)
+                raise BotError("Groq رفض الطلب (HTTP %s): %s" % (exc2.code, _http_error_detail(exc2)))
             except Exception as exc2:
                 raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc2).__name__)
-        raise BotError("Groq رفض الطلب (HTTP %s)" % exc.code)
+        raise BotError("Groq رفض الطلب (HTTP %s): %s" % (exc.code, detail))
     except Exception as exc:
         raise BotError("تعذر الوصول إلى Groq (%s)" % type(exc).__name__)
 
