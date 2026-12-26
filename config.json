@@ -16,33 +16,173 @@
     "model": "openai/gpt-oss-120b",
     "timeout_seconds": 25,
     "max_chars": 3000,
-    "on_failure": "source_with_note"
+    "on_failure": "source_with_note",
+    "gemini_model": "gemini-helium",
+    "_providers": "الترتيب: GEMINI_API_KEY (gemini) ثم GROQ_API_KEY (groq) ثم MyMemory المجانية بلا مفتاح، ثم النص الأصلي مع سطر تنبيه."
   },
-  "hashtags": ["#ذكاء_اصطناعي", "#أخبار_التقنية", "#تقنية"],
+  "hashtags": [
+    "#ذكاء_اصطناعي",
+    "#أخبار_التقنية",
+    "#تقنية"
+  ],
   "hashtags_max": 6,
   "priority_keywords": [
-    "launch", "launches", "introduc", "release", "released", "announc", "unveil",
-    "now available", "general availability", "preview", "new model", "open-source",
-    "open source", "benchmark", "api", "safety", "agent", "agents", "reasoning",
-    "multimodal", "gpt", "gemini", "claude", "llama", "qwen", "deepseek", "mistral",
-    "gpu", "chip", "data center", "partnership", "acquisition", "pricing", "free tier",
-    "research", "study", "voice", "image", "video", "robot"
+    "launch",
+    "launches",
+    "introduc",
+    "release",
+    "released",
+    "announc",
+    "unveil",
+    "now available",
+    "general availability",
+    "preview",
+    "new model",
+    "open-source",
+    "open source",
+    "benchmark",
+    "api",
+    "safety",
+    "agent",
+    "agents",
+    "reasoning",
+    "multimodal",
+    "gpt",
+    "gemini",
+    "claude",
+    "llama",
+    "qwen",
+    "deepseek",
+    "mistral",
+    "gpu",
+    "chip",
+    "data center",
+    "partnership",
+    "acquisition",
+    "pricing",
+    "free tier",
+    "research",
+    "study",
+    "voice",
+    "image",
+    "video",
+    "robot"
   ],
   "sources": [
-    {"name": "OpenAI", "url": "https://openai.com/news/rss.xml", "weight": 5, "hashtags": ["#OpenAI"]},
-    {"name": "Google AI", "url": "https://blog.google/technology/ai/rss/", "weight": 5, "hashtags": ["#Google", "#Gemini"]},
-    {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "weight": 5, "hashtags": ["#DeepMind", "#Gemini"]},
-    {"name": "Google Cloud", "url": "https://cloudblog.withgoogle.com/rss/", "weight": 3, "hashtags": ["#GoogleCloud"]},
-    {"name": "Google Research", "url": "https://research.google/blog/rss/", "weight": 3, "hashtags": ["#GoogleResearch"]},
-    {"name": "Microsoft", "url": "https://blogs.microsoft.com/feed/", "weight": 4, "hashtags": ["#Microsoft"]},
-    {"name": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/feed/", "weight": 3, "hashtags": ["#MicrosoftResearch"]},
-    {"name": "Azure", "url": "https://azure.microsoft.com/en-us/blog/feed/", "weight": 3, "hashtags": ["#Azure"]},
-    {"name": "Cloudflare", "url": "https://blog.cloudflare.com/rss/", "weight": 4, "hashtags": ["#Cloudflare"]},
-    {"name": "NVIDIA", "url": "https://blogs.nvidia.com/feed/", "weight": 4, "hashtags": ["#NVIDIA"]},
-    {"name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml", "weight": 3, "hashtags": ["#HuggingFace"]},
-    {"name": "GitHub", "url": "https://github.blog/feed/", "weight": 2, "hashtags": ["#GitHub"]},
-    {"name": "AWS Machine Learning", "url": "https://aws.amazon.com/blogs/machine-learning/feed/", "weight": 3, "hashtags": ["#AWS"]},
-    {"name": "Apple Machine Learning", "url": "https://machinelearning.apple.com/rss.xml", "weight": 3, "hashtags": ["#Apple"]}
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "weight": 5,
+      "hashtags": [
+        "#OpenAI"
+      ]
+    },
+    {
+      "name": "Google AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "weight": 5,
+      "hashtags": [
+        "#Google",
+        "#Gemini"
+      ]
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "weight": 5,
+      "hashtags": [
+        "#DeepMind",
+        "#Gemini"
+      ]
+    },
+    {
+      "name": "Google Cloud",
+      "url": "https://cloudblog.withgoogle.com/rss/",
+      "weight": 3,
+      "hashtags": [
+        "#GoogleCloud"
+      ]
+    },
+    {
+      "name": "Google Research",
+      "url": "https://research.google/blog/rss/",
+      "weight": 3,
+      "hashtags": [
+        "#GoogleResearch"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "url": "https://blogs.microsoft.com/feed/",
+      "weight": 4,
+      "hashtags": [
+        "#Microsoft"
+      ]
+    },
+    {
+      "name": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "weight": 3,
+      "hashtags": [
+        "#MicrosoftResearch"
+      ]
+    },
+    {
+      "name": "Azure",
+      "url": "https://azure.microsoft.com/en-us/blog/feed/",
+      "weight": 3,
+      "hashtags": [
+        "#Azure"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://blog.cloudflare.com/rss/",
+      "weight": 4,
+      "hashtags": [
+        "#Cloudflare"
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "url": "https://blogs.nvidia.com/feed/",
+      "weight": 4,
+      "hashtags": [
+        "#NVIDIA"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "weight": 3,
+      "hashtags": [
+        "#HuggingFace"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.blog/feed/",
+      "weight": 2,
+      "hashtags": [
+        "#GitHub"
+      ]
+    },
+    {
+      "name": "AWS Machine Learning",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "weight": 3,
+      "hashtags": [
+        "#AWS"
+      ]
+    },
+    {
+      "name": "Apple Machine Learning",
+      "url": "https://machinelearning.apple.com/rss.xml",
+      "weight": 3,
+      "hashtags": [
+        "#Apple"
+      ]
+    }
   ],
   "_مصادر_غير_متاحة": "Anthropic: لا يوجد خلاصة RSS/Atom رسمية (تم التحقق 25 ديسمبر 2026: /rss.xml و /rss و /news/rss.xml كلها 404). لا يُضاف أي مصدر غير رسمي بدلاً منها. Meta AI: /blog/rss/ يعيد صفحة HTML وليست خلاصة، لذلك مستبعد أيضاً. إذا نشرت Anthropic خلاصة رسمية لاحقاً، أضفها هنا بنفس الشكل."
 }
