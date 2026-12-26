@@ -15,6 +15,10 @@ import common  # noqa: E402
 
 MAX_CHAIN = 200
 
+# طول الجلسة التي تُطلقها السلسلة. ثابت 50 حتى لا تنتقل قيمة اختبار
+# (مثل watch_minutes=1) إلى السلسلة كلها.
+CHAIN_WATCH_MINUTES = 50
+
 
 def main():
     chain = str(os.environ.get("CHAIN", "true")).strip().lower()
@@ -22,10 +26,7 @@ def main():
         count = int(str(os.environ.get("CHAIN_COUNT") or "0").strip())
     except ValueError:
         count = 0
-    try:
-        watch = float(str(os.environ.get("WATCH_MINUTES") or "50").strip())
-    except ValueError:
-        watch = 50.0
+    watch = float(CHAIN_WATCH_MINUTES)
 
     if chain not in ("true", "1", "yes"):
         common.log("السلسلة موقوفة لهذا التشغيل (chain=false).")
