@@ -24,6 +24,33 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 YIELD_CHECK_SECONDS = 60
+TRANSIENT_RETRIES = 3
+TRANSIENT_DELAY_SECONDS = 5
+TRANSIENT_ROUNDS = 3
+
+
+def _is_transient(exc):
+    """هل الخطأ انقطاع شبكي مؤقت؟ (رفض تيليجرام أو خطأ منطقي ليس كذلك)"""
+    return "تعذر الاتصال بتيليجرام" in str(exc)
+
+
+def telegram_retry(method, payload=None, timeout=30, retries=TRANSIENT_RETRIES):
+    """نداء تيليجرام مع إعادة محاولة لأخطاء الشبكة المؤقتة فقط.
+
+    لا يُستخدم لإرسال المنشور إلى القناة: تكرار منشور هناك غير مقبول.
+    """
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return common.telegram(method, payload, timeout=timeout)
+        except common.BotError as exc:
+            if not _is_transient(exc) or attempt >= retries:
+                raise
+            common.log(
+                "انقطاع شبكي مؤقت في %s (محاولة %d/%d): %s — إعادة المحاولة بعد %d ثوان."
+                % (method, attempt, retries, exc, TRANSIENT_DELAY_SECONDS))
+            time.sleep(TRANSIENT_DELAY_SECONDS)
 
 HELP_TEXT = (
     "أوامر البوت:\n"
@@ -40,7 +67,7 @@ def answer(callback_id, text=None, alert=False):
         payload["text"] = text[:190]
         payload["show_alert"] = bool(alert)
     try:
-        common.telegram("answerCallbackQuery", payload)
+        telegram_retry("answerCallbackQuery", payload)
     except common.BotError as exc:
         common.log("تنبيه: تعذر الرد على الزر: %s" % exc)
 
@@ -50,15 +77,15 @@ def edit_message(chat_id, message_id, text, remove_keyboard=True):
     if remove_keyboard:
         payload["reply_markup"] = {"inline_keyboard": []}
     try:
-        common.telegram("editMessageText", payload)
+        telegram_retry("editMessageText", payload)
     except common.BotError as exc:
         common.log("تنبيه: تعذر تعديل رسالة المسودة: %s" % exc)
 
 
 def reply(chat_id, text):
     try:
-        common.telegram("sendMessage", {"chat_id": chat_id, "text": text,
-                                        "disable_web_page_preview": True})
+        telegram_retry("sendMessage", {"chat_id": chat_id, "text": text,
+                                       "disable_web_page_preview": True})
     except common.BotError as exc:
         common.log("تنبيه: تعذر إرسال الرد: %s" % exc)
 
@@ -206,6 +233,7 @@ def drain(offset, state, owner, budget_seconds, persist):
     deadline = time.monotonic() + budget_seconds
     last_yield_check = time.monotonic()
     passes = 0
+    transient_failures = 0
     while True:
         if watch:
             if time.monotonic() >= deadline:
@@ -222,7 +250,7 @@ def drain(offset, state, owner, budget_seconds, persist):
             poll_timeout = 0
         passes += 1
         try:
-            updates = common.telegram("getUpdates", {
+            updates = telegram_retry("getUpdates", {
                 "offset": offset,
                 "timeout": poll_timeout,
                 "limit": 50,
@@ -233,7 +261,17 @@ def drain(offset, state, owner, budget_seconds, persist):
                 common.log("تعارض getUpdates: تشغيل آخر يقرأ نفس البوت. إعادة المحاولة بعد 5 ثوان.")
                 time.sleep(5)
                 continue
+            if _is_transient(exc):
+                transient_failures += 1
+                if transient_failures <= TRANSIENT_ROUNDS:
+                    common.log(
+                        "انقطاع شبكي في getUpdates بعد استنفاد المحاولات (%d/%d): متابعة المراقبة بعد %d ثوان."
+                        % (transient_failures, TRANSIENT_ROUNDS, TRANSIENT_DELAY_SECONDS))
+                    time.sleep(TRANSIENT_DELAY_SECONDS)
+                    continue
+                common.log("انقطاع شبكي متكرر في getUpdates: إنهاء الجلسة ليبدأ التشغيل التالي.")
             raise
+        transient_failures = 0
         if not updates:
             persist(offset)
             if not watch:
@@ -296,4 +334,5 @@ if __name__ == "__main__":
     except Exception as exc:  # noqa: BLE001
         common.log("خطأ: %s" % exc)
         sys.exit(1)
+
 
