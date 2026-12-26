@@ -2,9 +2,14 @@ name: publish-on-approval
 
 # كل 10 دقائق: يقرأ أزرار «نشر» و«تجاهل» وينفّذها.
 on:
+  # تشغيل واحد كل ساعة (الدقيقة 7 لتجنب ازدحام الدقيقة صفر)، والوظيفة نفسها تستمع 50 دقيقة.
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
+    inputs:
+      watch_minutes:
+        description: 'مدة الاستماع بالدقائق (الافتراضي 50)'
+        default: '50'
 
 permissions:
   contents: write
@@ -16,7 +21,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +36,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          WATCH_MINUTES: ${{ github.event.inputs.watch_minutes || '50' }}
         run: python3 scripts/publish.py
 
       - name: حفظ الحالة في المستودع
