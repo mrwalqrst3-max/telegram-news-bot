@@ -25,14 +25,26 @@ def _no_translate(item, cfg):
 common.translate_item = _no_translate
 draft.common.translate_item = _no_translate
 
-print('== 1) manual: draft to owner with buttons')
+def seed_draft(state, key='k-test'):
+    stamp = common.now_iso()
+    state.setdefault('drafts', {})[key] = {'ts': stamp, 'status': 'drafted', 'text': 'منشور تجريبي',
+                                           'title': 't', 'source': 's', 'link': '', 'message_id': 1,
+                                           'provider': 'manual', 'chars': 10}
+    state.setdefault('items', {})[key] = {'status': 'drafted', 'ts': stamp, 'title': 't', 'source': 's',
+                                          'link': '', 'message_id': 1, 'provider': 'manual', 'chars': 10}
+    return key
+
+print('== 1) manual: notice + compose queue, no raw draft')
 sys.argv = ['draft.py']
 rc = draft.main()
 st = common.load_state()
 d = [c for c in calls if c[0]=='sendMessage'][-1][1]
-print('   rc=', rc, '| mode=', st['mode'], '| keyboard:', 'reply_markup' in d)
-print('   status:', {k:v['status'] for k,v in st['items'].items()})
-assert st['mode']=='manual' and 'reply_markup' in d
+queue = st.get('compose_queue') or {}
+print('   rc=', rc, '| mode=', st['mode'], '| keyboard:', 'reply_markup' in d, '| queue:', len(queue))
+assert st['mode']=='manual' and 'reply_markup' not in d and len(queue)==1
+q = list(queue.values())[0]
+assert q['status']=='pending' and q['link']
+print('   queued:', q['title'][:60], '|', q['source'])
 
 print('== 2) same item is not drafted twice')
 before = len([c for c in calls if c[0]=='sendMessage'])
@@ -69,9 +81,8 @@ print(publish.status_text(common.load_state()))
 
 print('== 7) ignore button: stranger refused, owner works')
 os.remove(STATE); st = common.load_state(); st['mode']='manual'; common.save_state(st)
-sys.argv=['draft.py']; draft.main()
 state = common.load_state()
-key = list(state['drafts'])[0]
+key = seed_draft(state)
 publish.handle_callback({'id':'cb1','data':'i:'+key,'from':{'id':999},'message':{'chat':{'id':111},'message_id':1}}, state, '111')
 print('   after stranger:', state['drafts'][key]['status'])
 assert state['drafts'][key]['status']=='drafted'
@@ -82,8 +93,8 @@ assert state['drafts'][key]['status']=='ignored'
 print('== 8) publish button works once')
 os.remove(STATE)
 st = common.load_state(); st['mode']='manual'; common.save_state(st)
-calls.clear(); sys.argv=['draft.py']; draft.main()
-st = common.load_state(); key = list(st['drafts'])[0]
+st = common.load_state(); key = seed_draft(st, 'k-pub')
+calls.clear()
 publish.handle_callback({'id':'cb3','data':'p:'+key,'from':{'id':111},'message':{'chat':{'id':111},'message_id':1}}, st, '111')
 print('   sent to:', [c[1]['chat_id'] for c in calls if c[0]=='sendMessage'])
 print('   status:', st['drafts'][key]['status'], '| channel msg:', st['drafts'][key].get('channel_message_id'))
