@@ -24,25 +24,36 @@ MAX_TEXT = 3900  # حد تيليجرام 4096، ونترك هامشاً للتر
 def main():
     parser = argparse.ArgumentParser(description="إرسال منشور جاهز كمسودة إلى المالك")
     parser.add_argument("--file", default="", help="مسار ملف المنشور داخل المستودع")
+    parser.add_argument("--text", default="", help="نص المنشور مباشرة (بديل عن --file)")
+    parser.add_argument("--queue-key", default="", help="معرّف الخبر في compose_queue ليُعلَّم كمصاغ")
     parser.add_argument("--title", default="", help="عنوان قصير للسجل")
     parser.add_argument("--state", default=None)
     parser.add_argument("--dry-run", action="store_true", help="اطبع المنشور فقط بدون إرسال")
     args = parser.parse_args()
 
+    inline = args.text or os.environ.get("DRAFT_TEXT", "").strip()
     path = args.file or os.environ.get("DRAFT_FILE", "").strip()
-    if not path:
-        raise common.BotError("لا ملف محدد: مرّر --file أو المتغير DRAFT_FILE")
-    if not os.path.exists(path):
-        raise common.BotError("الملف غير موجود: %s" % path)
+    queue_key = args.queue_key or os.environ.get("QUEUE_KEY", "").strip()
 
-    with open(path, encoding="utf-8") as fh:
-        text = fh.read().strip()
-    if not text:
-        raise common.BotError("الملف فارغ: %s" % path)
+    if inline:
+        text = inline
+        origin = "inline:" + text[:60]
+    else:
+        if not path:
+            raise common.BotError("لا نص محدد: مرّر --text أو --file (أو DRAFT_TEXT / DRAFT_FILE)")
+        if not os.path.exists(path):
+            raise common.BotError("الملف غير موجود: %s" % path)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read().strip()
+        if not text:
+            raise common.BotError("الملف فارغ: %s" % path)
+        origin = path
+
+    text = text.strip()
     if len(text) > MAX_TEXT:
         raise common.BotError("المنشور أطول من حد تيليجرام: %d حرفاً (الحد %d)" % (len(text), MAX_TEXT))
 
-    key = common.item_key(path + "|" + text[:200])
+    key = common.item_key(origin + "|" + text[:200])
     state = common.load_state(args.state)
     baseline = copy.deepcopy(state)
     existing = (state.get("drafts") or {}).get(key) or {}
@@ -87,6 +98,11 @@ def main():
         "provider": "manual",
         "chars": len(text),
     }
+    if queue_key and queue_key in (state.get("compose_queue") or {}):
+        entry = state["compose_queue"][queue_key]
+        entry["status"] = "composed"
+        entry["draft_key"] = key
+        entry["composed_ts"] = stamp
     common.prune_state(state)
     common.save_state_merged(state, baseline, args.state)
     common.log("أُرسل المنشور كمسودة إلى المالك (message_id=%s، key=%s)." % (result.get("message_id"), key))
