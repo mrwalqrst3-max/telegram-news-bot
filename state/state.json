@@ -13,17 +13,30 @@
       "ts": "2026-12-29T13:22:25+00:00"
     },
     "a2a1b4eb5669b1": {
+      "composed_ts": "2026-12-29T16:15:39+00:00",
+      "draft_key": "094a2dd862038a",
       "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
       "notice_message_id": 17,
       "published": "2026-12-29T16:00:00+00:00",
       "source": "GitHub",
-      "status": "pending",
+      "status": "composed",
       "summary": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they found with this great new Mythos model was something that I was responsible for. That is just crazy. He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
       "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
       "ts": "2026-12-29T16:13:22+00:00"
     }
   },
   "drafts": {
+    "094a2dd862038a": {
+      "chars": 2475,
+      "link": "",
+      "message_id": 18,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nنيلز بروفوس في حديث لـ GitHub: bcrypt والمصائد والوكلاء الأذكياء وفن تخيّل ما قد يسوء\n\nنشرت مدونة GitHub في 29 ديسمبر حواراً مع نيلز بروفوس، أحد مؤلفي bcrypt ومن بنى Google Safe Browsing وقاد الأمن في Stripe، ويدور على درس يتكرر في مسيرته: تخيّل كيف يسوء النظام، ثم صمّم نظاماً تصبح فيه أشياء أقل احتمالاً للوقوع.\n\n1. في أبريل 2026 أعلنت Anthropic أن نموذجها Mythos وجد ثغرة خطيرة في OpenBSD؛ فبحث بروفوس في سجل الإيداعات ووجد أن الثغرة تعود إلى إيداعه هو في نوفمبر 1998 يخص تأكيدات TCP. بقيت 27 عاماً بلا اكتشاف، ويقول إن من يعرفها يستطيع إسقاط أجهزة بباكيت واحد.\n2. bcrypt صمّمه مع ديفيد مازيير في جامعة ميتشغان على فكرة أن الحوسبة تزداد سرعة، فيجب أن تكون التجزئة قابلة للتبطيء سنة بعد سنة، وما زال مستخدماً بعد ثلاثة عقود.\n3. في Google واجه «ديدان البحث» التي تستخدم المحرك للعثور على سيرفرات مصابة، ومبدؤه: ارفع السقف بقدر يكفي ليتخلى المهاجمون، ثم بنى Safe Browsing، وتقول Google إنه يحمي أكثر من 5 مليارات جهاز.\n4. عاد إلى المصائد (honeypots) بأسلوب 2026: موقع بمقالات جاذبة وحقن تعليمات (prompt injection) لاستدراج الوكلاء، ثم بنى وكيلاً أمنياً باسم Iron Curtain يُكتب فيه «دستور» بالإنجليزية يحوّله النموذج إلى سياسة حتمية يراجعها إنسان.\n5. أضاف إلى Iron Curtain مسار اكتشاف ثغرات، فأعاد اكتشاف ثغرة FFmpeg التي وجدها Mythos قبل 16 عاماً، ثم وجد ثغرة يوم-صفر جديدة، وأتاحه مفتوح المصدر.\n6. المشكلة الأكبر عند المشرفين: سيل تقارير أمنية مولّدة بالذكاء الاصطناعي بلا دليل؛ ويرى أن المطلوب إثبات، لا مجرد ترشيح، عبر استغلال عملي يثبت أن الثغرة حقيقية.\n\nشو تعمل، وهذه خطوات مستخلصة من الحوار:\n1. لا تمنح وكيلاً ذكياً كل صلاحياتك؛ ابدأ بأقل صلاحية ممكنة وراجع ما يستطيع فعله فعلاً.\n2. لا تجعل النموذج نفسه هو الحارس؛ اكتب السياسة بالإنجليزية وحوّلها إلى قاعدة حتمية يراجعها إنسان.\n3. لا تفترض أن الكود القديم آمن؛ ثغرة عمرها 27 عاماً كانت كافية لإسقاط أجهزة.\n4. عند تقرير أمني مولّد آلياً، اطلب إثباتاً عملياً قبل أن تصرف وقتك.\n5. راجع إعداد bcrypt عندك واضبط كلفته مع تقدم العتاد.\n\nلازم تنبّه: هذا حوار تعرض فيه آراء شخصية وتجارب خاصة، لا إعلان منتج. نتائج Mythos وFFmpeg هي تجارب بروفوس كما يرويها، ورقم «5 مليارات جهاز» هو رقم Google عن خدمتها، وتجربة المصائد تعمل على مواقع مصممة للاستدراج فلا تُعمَّم على كل وكيل.\n\nالمصدر: مدونة GitHub الرسمية، 29 ديسمبر 2026.\nhttps://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/\n\n#أمن_المعلومات #الذكاء_الاصطناعي #bcrypt #GitHub",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T16:15:39+00:00"
+    },
     "38409ced8b5516": {
       "channel_message_id": 208,
       "chars": 2436,
@@ -73,6 +86,16 @@
     }
   },
   "items": {
+    "094a2dd862038a": {
+      "chars": 2475,
+      "link": "",
+      "message_id": 18,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T16:15:39+00:00"
+    },
     "2567d980c37281": {
       "channel_message_id": null,
       "chars": 2199,
