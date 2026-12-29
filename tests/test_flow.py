@@ -121,13 +121,19 @@ mine['offset'] = 7
 other = json.loads(json.dumps(base))
 other['items']['b'] = {'status': 'drafted'}
 other['drafts']['b'] = {'status': 'drafted'}
-items, drafts, removed, fields = common._state_diff(base, mine)
-merged = common._apply_diff(other, mine, items, drafts, removed, fields)
+items, drafts, queue, removed, fields = common._state_diff(base, mine)
+merged = common._apply_diff(other, mine, items, drafts, queue, removed, fields)
 print('   items:', sorted(merged['items']), '| drafts:', sorted(merged['drafts']), '| offset:', merged['offset'])
 assert merged['items']['a']['status'] == 'published'
 assert merged['items']['b']['status'] == 'drafted'
 assert 'b' in merged['drafts'] and 'a' not in merged['drafts']
 assert merged['offset'] == 7
+mine_q = {'items': {}, 'drafts': {}, 'compose_queue': {'k1': {'status': 'pending'}}}
+other_q = {'items': {}, 'drafts': {}, 'compose_queue': {'k0': {'status': 'composed'}}}
+items, drafts, queue, removed, fields = common._state_diff({'items': {}, 'drafts': {}}, mine_q)
+merged_q = common._apply_diff(other_q, mine_q, items, drafts, queue, removed, fields)
+print('   queue merged:', sorted(merged_q['compose_queue']))
+assert merged_q['compose_queue']['k1']['status'] == 'pending' and 'k0' in merged_q['compose_queue']
 
 print('== 11) translation fallback helpers')
 assert common._has_arabic('مرحبا') and not common._has_arabic('hello')
