@@ -7,9 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       file:
-        description: 'مسار ملف المنشور داخل المستودع'
+        description: 'مسار ملف المنشور داخل المستودع (يُتجاهل إن مُرّر text)'
         type: string
-        default: 'post-2026-12-29-papercut.md'
+        default: ''
+      text:
+        description: 'نص المنشور مباشرة (بديل عن file)'
+        type: string
+        default: ''
+      queue_key:
+        description: 'معرّف الخبر في compose_queue ليُعلَّم كمصاغ'
+        type: string
+        default: ''
       dry_run:
         description: 'تجربة فقط: اطبع المنشور في اللوج بدون إرسال'
         type: boolean
@@ -40,6 +48,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           DRAFT_FILE: ${{ github.event.inputs.file }}
+          DRAFT_TEXT: ${{ github.event.inputs.text }}
+          QUEUE_KEY: ${{ github.event.inputs.queue_key }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
         run: |
           if [ "$DRY_RUN" = "1" ]; then
