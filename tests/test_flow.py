@@ -219,6 +219,12 @@ assert len(tries) == 3
 publish.common.telegram = fake
 publish.TRANSIENT_DELAY_SECONDS = 5
 
+print('== 15) 5xx from Telegram counts as transient, 4xx does not')
+assert publish._is_transient(common.BotError('تيليجرام رفض getUpdates: {"ok":false,"error_code":502,"description":"Bad Gateway"}'))
+assert publish._is_transient(common.BotError('تعذر الاتصال بتيليجرام (getUpdates): timed out'))
+assert not publish._is_transient(common.BotError('تيليجرام رفض sendMessage: {"ok":false,"error_code":401}'))
+print('   classification ok')
+
 print('\nALL TESTS PASSED')
 
 
