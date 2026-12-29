@@ -1,0 +1,53 @@
+name: send-manual
+
+# يرسل منشوراً جاهزاً من ملف في المستودع إلى محادثة المالك كمسودة بزرّي «نشر» و«تجاهل».
+# لا يحمل CHANNEL_ID: لا يستطيع النشر على القناة بأي حال.
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'مسار ملف المنشور داخل المستودع'
+        type: string
+        default: 'post-2026-12-29-papercut.md'
+      dry_run:
+        description: 'تجربة فقط: اطبع المنشور في اللوج بدون إرسال'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-bot-draft
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: إرسال المنشور كمسودة إلى المالك
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+          DRAFT_FILE: ${{ github.event.inputs.file }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: |
+          if [ "$DRY_RUN" = "1" ]; then
+            python3 scripts/send_manual.py --dry-run
+          else
+            python3 scripts/send_manual.py
+          fi
+
+      - name: حفظ الحالة في المستودع
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: bash scripts/save_state.sh
