@@ -1,11 +1,13 @@
 {
   "compose_queue": {
     "42998fc41373c1": {
+      "composed_ts": "2026-12-29T18:07:23+00:00",
+      "draft_key": "fec7e4570d0908",
       "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
       "notice_message_id": 19,
       "published": "2026-12-29T16:52:04+00:00",
       "source": "AWS Machine Learning",
-      "status": "pending",
+      "status": "composed",
       "summary": "Forward-deployed AI engineering embeds engineers and AI agents directly with customers to ship production systems in days. The appeal is straightforward: knowledge compounds across teams, and each engagement should make the next one faster for every engineer, not only the one who did the work. In practice, when engineers rotate off, most of what they learned leaves with them. The next team rebuilds a frontend, authentication, an API layer, an agent runtime, memory, observability, and a security review before writing a single line of business logic.",
       "title": "Reuse Layer: What compounds when AI engineers leave the room",
       "ts": "2026-12-29T17:42:12+00:00"
@@ -94,6 +96,17 @@
       "text": "مرحباً بكم من قناة Obsidian Vanguard\n\n📰 نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)\n\nيبقى الاستدلال وحالة الجلسة على Amazon Bedrock، ويظل تنفيذ الأداة على الحوسبة التي تتحكم فيها، وتنطبق هويتك\nوأذوناتك الحالية. عادةً ما يعني إنشاء وكيل كتابة حلقة الوكيل وتشغيلها، وإنشاء مكان آمن له لتشغيل التعليمات\nالبرمجية، والحفاظ على مساحة تخزين لجلساته. توفر BMA هذه الحلقة كعرض مُدار، حيث تُشغِّل حزمة Codex من OpenAI\nعلى Amazon Bedrock. في هذا المنشور، نشرح ما هو الوكيل ونوضح كيفية عمل أتمتة مطابقة الفواتير (BMA) من خلال مثال\nتمثيلي واحد: فاتورة تصل في البداية بمبلغ يزيد بنسبة 15% عن أمر الشراء المعتمد الخاص بها. يقوم أحد الوكلاء…\n\n🔗 https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\n\n#ذكاء_اصطناعي #أخبار_التقنية #تقنية #AWS",
       "title": "نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)",
       "ts": "2026-12-29T07:05:42+00:00"
+    },
+    "fec7e4570d0908": {
+      "chars": 2516,
+      "link": "",
+      "message_id": 20,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nطبقة إعادة الاستخدام: ما الذي يتراكم حين يغادر مهندسو الذكاء الاصطناعي الغرفة؟\n\nنشرت مدونة Amazon Machine Learning في 29 ديسمبر مقالاً عن مشكلة يعرفها كل فريق: حين ينتقل مهندس من مشروع يرحل معه معظم ما تعلّمه، فيعيد الفريق التالي بناء الواجهة والمصادقة والـAPI وبيئة تشغيل الوكيل والذاكرة والمراقبة والمراجعة الأمنية قبل أن يكتب سطراً من منطق العمل.\n\n1. الحل الذي بنوه اسمه Reuse Layer: كتالوج محكوم يبتلع الأصول من أي مكان، ويثريها ببيانات ثقة مثل حالة المراجعة الأمنية والملخصات وسجل الاستخدام، ويجعلها قابلة للاكتشاف بحسب النية لا بحسب الكلمة المفتاحية، للإنسان والوكيل معاً.\n2. أربع طبقات: المصادر والابتلاع (EventBridge وStep Functions وLambda مع DynamoDB وS3 وOpenSearch)، والذكاء (تلخيص وتضمينات وتصنيف)، والاكتشاف والتوصية (استرجاع هجين BM25 ومتجهي، وترتيب يوازن الصلة والحداثة والأمن وعدد الاستخدامات)، والوصول (واجهة React وAPI على Gateway وLambda).\n3. وكيل مستشار مبني بـStrands Agents على AgentCore runtime يستخدم Claude Sonnet وNova Lite، ويستدعي أدوات بحث في Kendra وKnowledge Bases، مع Guardrails.\n4. مبدأ صريح في المقال: الصلاحيات تُفرض في الـAPI عبر Cognito وSigV4، والنموذج لا يقرر الوصول.\n5. الأثر: يديرون أكثر من 100 أصل، ويتتبّعون الإيراد الذي أثّر فيه كل أصل. ومثال: GenAI IDP Accelerator استُخدم عند خمسة عملاء، ومنهم WellRithms بمعالجة فواتير أسرع 30 مرة.\n6. ثلاث خصائص تفصل الطبقة عن مجلد مشترك: كتالوج يقرأه الوكيل كما يتصفحه الإنسان، وحكم مثبّت في البيانات لا مضاف لاحقاً، وحلقة تغذية راجعة تُبقي الترتيب حياً.\n\nشو تعمل، وهذه المراحل الأربع التي يوصي بها المقال:\n1. ابدأ بكتالوج موحّد: ما يفعله الأصل، من بناه، آخر تحديث، وهل روجع أمنياً. وهي وحدها الأكثر أثراً بحسب المقال.\n2. أضف الفهم والاكتشاف: تلخيص وتضمينات واسترجاعاً هجيناً ودالة ترتيب، ليبحث الفريق بالنية لا بالكلمة.\n3. أضف الفحص العميق وحلقة التغذية الراجعة: اربط الاستخدام والنتائج بالترتيب ليتحسّن الكتالوج مع كل مشروع.\n4. اعرض الكتالوج على وكلاء البرمجة عبر MCP بنفس صلاحيات الـAPI، وإلا سيولّدون كل شيء من الصفر في كل مرة.\n\nلازم تنبّه: المقال يقول صراحة إن توفّر النماذج ومناطق AWS يتغير، فراجع توثيق Bedrock قبل اختيار نماذج التلخيص والتضمين. ويشدد على أن الملخصات والوسوم مولّدة آلياً وتُعامل كاستشارة، وأن حالة المراجعة الأمنية يضعها إنسان لا نموذج.\n\nالمصدر: مدونة Amazon Machine Learning الرسمية، 29 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/\n\n#الذكاء_الاصطناعي #AWS #AmazonBedrock #هندسة_البرمجيات",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T18:07:23+00:00"
     }
   },
   "items": {
@@ -211,6 +224,16 @@
       "status": "drafted",
       "title": "نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)",
       "ts": "2026-12-29T07:05:42+00:00"
+    },
+    "fec7e4570d0908": {
+      "chars": 2516,
+      "link": "",
+      "message_id": 20,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T18:07:23+00:00"
     }
   },
   "last_draft_run": "2026-12-29T17:42:12+00:00",
