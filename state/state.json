@@ -1,4 +1,16 @@
 {
+  "compose_queue": {
+    "4489be778a72fa": {
+      "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "notice_message_id": 15,
+      "published": "2026-12-28T16:00:00+00:00",
+      "source": "Google AI",
+      "status": "pending",
+      "summary": "Stick to your 2027 goals with Google Search. Use AI Mode and Canvas to manage budgets, build workouts, and plan trips. Get the details. 6 ways to stick to your 2027 resolutions with Search Resolutions are easy to make, but hard to keep. Here are six ways Search can help you save money, exercise more, and stick to your 2027 goals. We're sharing six ways Google Search and AI Mode can help you stick to your 2027 resolutions. By connecting your favorite Google tools, you can build custom workout routines, plan budget-friendly meals, track travel prices, and manage your personal finances. Head to AI Mode in Search today to organize your goals and turn your plans into action.",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "ts": "2026-12-29T13:22:25+00:00"
+    }
+  },
   "drafts": {
     "7371fbceff0b95": {
       "channel_message_id": 206,
@@ -47,6 +59,16 @@
       "status": "ignored",
       "title": "الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud",
       "ts": "2026-12-26T16:56:06+00:00"
+    },
+    "4489be778a72fa": {
+      "chars": 0,
+      "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "message_id": 15,
+      "provider": "",
+      "source": "Google AI",
+      "status": "queued",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "ts": "2026-12-29T13:22:25+00:00"
     },
     "4a1d4489a7464f": {
       "channel_message_id": null,
@@ -101,7 +123,7 @@
       "ts": "2026-12-29T07:05:42+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T10:19:20+00:00",
+  "last_draft_run": "2026-12-29T13:22:25+00:00",
   "last_publish_run": "2026-12-29T13:22:05+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
