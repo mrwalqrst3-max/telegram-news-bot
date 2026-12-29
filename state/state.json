@@ -56,6 +56,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T07:10:02+00:00"
     },
+    "c889e5234a1005": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "message_id": 13,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+      "ts": "2026-12-29T10:19:20+00:00"
+    },
     "e9f115e0c32990": {
       "channel_message_id": null,
       "chars": 731,
@@ -68,7 +78,7 @@
       "ts": "2026-12-29T07:05:42+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T07:05:42+00:00",
+  "last_draft_run": "2026-12-29T10:19:20+00:00",
   "last_publish_run": "2026-12-29T10:19:12+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
