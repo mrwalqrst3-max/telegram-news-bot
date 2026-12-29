@@ -11,6 +11,16 @@
       "summary": "Stick to your 2027 goals with Google Search. Use AI Mode and Canvas to manage budgets, build workouts, and plan trips. Get the details. 6 ways to stick to your 2027 resolutions with Search Resolutions are easy to make, but hard to keep. Here are six ways Search can help you save money, exercise more, and stick to your 2027 goals. We're sharing six ways Google Search and AI Mode can help you stick to your 2027 resolutions. By connecting your favorite Google tools, you can build custom workout routines, plan budget-friendly meals, track travel prices, and manage your personal finances. Head to AI Mode in Search today to organize your goals and turn your plans into action.",
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "ts": "2026-12-29T13:22:25+00:00"
+    },
+    "a2a1b4eb5669b1": {
+      "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "notice_message_id": 17,
+      "published": "2026-12-29T16:00:00+00:00",
+      "source": "GitHub",
+      "status": "pending",
+      "summary": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they found with this great new Mythos model was something that I was responsible for. That is just crazy. He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "ts": "2026-12-29T16:13:22+00:00"
     }
   },
   "drafts": {
@@ -126,6 +136,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T10:25:08+00:00"
     },
+    "a2a1b4eb5669b1": {
+      "chars": 0,
+      "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "message_id": 17,
+      "provider": "",
+      "source": "GitHub",
+      "status": "queued",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "ts": "2026-12-29T16:13:22+00:00"
+    },
     "c889e5234a1005": {
       "chars": 0,
       "link": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
@@ -148,7 +168,7 @@
       "ts": "2026-12-29T07:05:42+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T13:22:25+00:00",
+  "last_draft_run": "2026-12-29T16:13:22+00:00",
   "last_publish_run": "2026-12-29T16:13:03+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
