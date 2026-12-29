@@ -1,11 +1,13 @@
 {
   "compose_queue": {
     "17a126bdef40b5": {
+      "composed_ts": "2026-12-29T20:24:17+00:00",
+      "draft_key": "4b14e4b1ca5b84",
       "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
       "notice_message_id": 21,
       "published": "2026-12-29T15:00:00+00:00",
       "source": "Google AI",
-      "status": "pending",
+      "status": "composed",
       "summary": "Catch up on 60 major Google launches from 2026 month by month. See what's new in the full timeline. 60 of our biggest announcements in 2026 January 2026 brought new Gemini features to Gmail. December 2026 closed with two new Gemini models, Titanium and Helium. The months in between kept pace, packed with new models and hardware, as well as helpful updates across our products. For a look back on 2026 at Google, we rounded up 60 of our biggest announcements month by month. (And here are 70 great tips we shared in 2026, too.) We began 2026 by covering a lot of ground.",
       "title": "60 of our biggest announcements in 2026",
       "ts": "2026-12-29T20:20:42+00:00"
@@ -71,6 +73,17 @@
       "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nست طرق يقدّمها بحث Google لتثبيت قراراتك في 2027\n\nنشرت Google في 28 ديسمبر مقالاً يشرح كيف صار البحث و«الوضع الذكي» (AI Mode) يساعدان المستخدم على تحويل قرارات العام الجديد إلى خطة عملية: ميزانية، ورياضة، ولغة جديدة، وسفر، وطبخ منزلي. وتقول الشركة إن عمليات البحث عن قرارات العام الجديد في الولايات المتحدة تبلغ ذروتها في الأسبوع الأخير من ديسمبر ثم تبدأ بالانحدار من الأسبوع الثاني من يناير.\n\n1. المال: ربط Google Wallet بـ Personal Intelligence داخل AI Mode في البحث (مع خيار ربط الحساب عبر Plaid) لرسم محطات مالية، وكشف الإنفاق غير الضروري، ومراجعة الاشتراكات، والاستفادة من مكافآت البطاقات. الشركة تقول إن البحث عن «on a budget» بلغ أعلى مستوى له في 2026.\n2. الرياضة: أداة Canvas داخل AI Mode لبناء جدول تدريب مخصص، مع ربط YouTube Music لتشغيل قائمة تحفيزية.\n3. الخروج من الهاتف: البحث عن «كيف أستخدم هاتفي أقل» سُجّل أكثر من أي وقت في 2026؛ وAI Mode يجد دروساً محلية مثل نوادي التنس وورش الطبخ، وربط Google Calendar لوضعها في الجدول، وإيجاد تذاكر حفلات أو مباريات قريبة.\n4. اللغة: عبر Google Translate على iOS وAndroid تُنشئ جلسات استماع ومحادثة حسب مستواك وأهدافك من زر «practice».\n5. السفر: Flight Deals في Google Flights لاقتراح وجهات أرخص، وتحويل فكرة الرحلة إلى برنامج كامل عبر Canvas، وطلب تتبّع أسعار الرحلات، وفحص أسعار النقاط والأميال، وحجز الفنادق داخل AI Mode مع الدفع عبر Google Pay.\n6. الطبخ: في AI Mode اطلب مثلاً «خطة تحضير وجبات لثلاثة أيام بغداء صحي واقتصادي، مع قائمة تسوّق مرتبة حسب أقسام المتجر»، أو استخدم Search Live بكاميرا الهاتف لمساعدة فورية في المطبخ.\n\nشو تعمل، وهذه خطوات من المقال نفسه:\n1. افتح AI Mode في تطبيق البحث وابدأ بهدف واحد واضح هذا الأسبوع.\n2. إن أردت متابعة المال، فعّل ربط المحفظة (في الولايات المتحدة) وحدّد محطاتك المالية، والربط عبر Plaid اختياري.\n3. أنشئ جدول تدريب في Canvas، واربط التقويم لتصبح المواعيد فعلية لا نيّة.\n4. جرّب جلسة «practice» واحدة في Translate، أو اطلب من AI Mode تتبّع سعر رحلة تفكر بها.\n\nلازم تنبّه: ربط المحفظة مذكور للولايات المتحدة، وقد تتغير التوفّرية بحسب البلد والحساب. والملخصات في الصفحة منوّه عليها بأنها مولّدة بالذكاء الاصطناعي وأن هذه الميزات تجريبية. وأسعار الرحلات والنقاط متغيرة، فلا تعتمد على رقم واحد قبل الحجز.\n\nالمصدر: مدونة Google الرسمية، 28 ديسمبر 2026.\nhttps://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/\n\n#الذكاء_الاصطناعي #Google #إنتاجية #أخبار_التقنية",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T13:26:15+00:00"
+    },
+    "4b14e4b1ca5b84": {
+      "chars": 2522,
+      "link": "",
+      "message_id": 22,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nستون إعلاناً من أكبر ما أطلقته Google في 2026… شهراً بشهر\n\nنشرت مدونة Google في 29 ديسمبر حصيلة سنوية: 60 إعلاناً كبيراً شهراً بشهر، من ميزات Gemini في Gmail وChrome في يناير، إلى Gemini Titanium وHelium في ديسمبر. وهذه أبرز المحطات كما وردت.\n\n1. يناير: Gemini داخل Gmail وChrome، و«الذكاء الشخصي» يربط تطبيق Gemini بتطبيقات Google، ومشروع Genie للعوالم التفاعلية.\n2. فبراير: Gemini 3.1 Pro و3 Deep Think للأسئلة الصعبة، مع Nano Banana 2 وFlow وLyria 3 للصور والفيديو والموسيقى.\n3. مارس: Ask Maps والملاحة الغامرة في الخرائط، وأداة Stitch للتصميم، وGemini داخل Docs وSheets وSlides وDrive.\n4. أبريل: نماذج Gemma 4 المفتوحة، ومؤتمر Cloud Next، وشريحتا الجيل الثامن TPU 8t للتدريب و8i للاستدلال.\n5. مايو: I/O 2026 وGemini Omni و3.5 Flash، وحاسوب Googlebook المصمم لـGemini.\n6. يونيو: الترجمة الصوتية Gemini 3.5 Live Translate، وAndroid 17، وGemma 4 12B الذي يعمل على حاسوب محمول.\n7. يوليو: Gemini 3.6 Flash و3.5 Flash-Lite و3.5 Flash Cyber، وGemini Robotics ER 2، وتحوّل NotebookLM إلى Gemini Notebook، وثلاثة أقمار FireSat لرصد الحرائق.\n8. أغسطس: Gemini 3.7 Flash، وأدوات السفر في البحث، وسلسلة Pixel 11 بشريحة Tensor G6.\n9. سبتمبر: عائلة Gemini 3.8، وبداية سلسلة Gemini 4 بنموذج Argon، ومشروع Suncatcher لاختبار شرائح الذكاء الاصطناعي في الفضاء.\n10. أكتوبر: Gemini Carbon، ونموذج التضمين المفتوح EmbeddingGemma 2، وتوسيع كاشف SynthID لتمييز المحتوى المولّد، وساعة Fitbit Edge.\n11. نوفمبر: Gemini Neon وHydrogen، وGenie 4 لمشتركي AI Ultra، وGemini Carbon للمطورين، ومجانية Tasks في Gemini بست دول.\n12. ديسمبر: Nano Banana 3 لتحرير أدق للصور، وGemini Titanium للدفاع السيبراني، وHelium للسرعة والكفاءة، وCellGemma لتوقع استجابة الخلايا للعلاجات.\n\nشو تعمل، وهذه خطوات عملية من الحصيلة:\n1. اختر النموذج بحسب المهمة: Flash للسرعة والحجم الكبير، Pro للتفكير المعقد، وLive للمحادثة الصوتية الفورية.\n2. جرّب Nano Banana 3 للصور، وGemini Notebook لتنظيم مصادرك.\n3. استخدم كاشف SynthID للتحقق من المحتوى المولّد قبل إعادة نشره.\n4. دقّق في ما صار مجانياً فعلاً: Tasks في Gemini أُتيح بلا مقابل في ست دول.\n\nلازم تنبّه: هذه حصيلة Google عن منتجاتها لا تقييم مستقل. وتوفّر كل ميزة يختلف بحسب البلد والاشتراك؛ Genie 4 لمشتركي AI Ultra، وTasks المجانية في ست دول. وبعضها نماذج تجريبية أو ميزات أُعلنت ثم تغيّرت.\n\nالمصدر: مدونة Google الرسمية، 29 ديسمبر 2026.\nhttps://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/\n\n#الذكاء_الاصطناعي #Google #Gemini #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T20:24:17+00:00"
     },
     "7371fbceff0b95": {
       "channel_message_id": 206,
@@ -192,6 +205,16 @@
       "status": "ignored",
       "title": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
       "ts": "2026-12-26T09:31:00+00:00"
+    },
+    "4b14e4b1ca5b84": {
+      "chars": 2522,
+      "link": "",
+      "message_id": 22,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T20:24:17+00:00"
     },
     "7371fbceff0b95": {
       "channel_message_id": 206,
