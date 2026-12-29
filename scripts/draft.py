@@ -132,7 +132,9 @@ def main():
         best["summary"] = common.trim_summary(common.strip_nav(best["summary"]), limit)
 
     translated = True
-    if (cfg.get("translation") or {}).get("enabled"):
+    # الترجمة الآلية تُستخدم في الوضع التلقائي فقط. في الوضع اليدوي يكتب الوكيل المشرف
+    # المنشور بصيغة القناة (فصحى + شو تعمل + لازم تنبّه)، فلا داعي لترجمة آلية خام.
+    if mode == "auto" and (cfg.get("translation") or {}).get("enabled"):
         try:
             common.translate_item(best, cfg)
             common.log("تمت ترجمة الخبر إلى العربية.")
@@ -172,22 +174,41 @@ def main():
         common.save_state_merged(state, baseline, args.state)
         return 0
 
-    header = "📝 مسودة جاهزة للنشر على القناة\nالمصدر: %s\nالوقت: %s\n\n" % (
-        best.get("source", "?"), common.local_time(best.get("published")) or "غير معروف")
-    footer = "\n\n— لن يُنشر شيء حتى تضغط «نشر»."
-
+    # الوضع اليدوي: لا نرسل ترجمة آلية خام. نسجّل الخبر في قائمة الصياغة وننبّه المالك
+    # بسطرين، ثم يُرسل المنشور النهائي بصيغة القناة (send_manual.py) بزرّي النشر والتجاهل.
+    notice = "🔔 خبر جديد للقناة\n%s\n%s\n\nسأرسل المنشور بصيغة القناة بعد قليل." % (
+        best.get("title", "")[:200], best.get("link", ""))
     result = common.telegram("sendMessage", {
         "chat_id": owner,
-        "text": header + post + footer,
-        "reply_markup": common.draft_keyboard(best["key"]),
+        "text": notice,
         "disable_web_page_preview": True,
     })
 
-    record(state, best, post, "drafted", message_id=result.get("message_id"))
+    stamp = common.now_iso()
+    state.setdefault("compose_queue", {})[best["key"]] = {
+        "ts": stamp,
+        "status": "pending",
+        "title": best.get("title", "")[:300],
+        "source": best.get("source", ""),
+        "link": best.get("link", ""),
+        "published": best["published"].isoformat() if best.get("published") else "",
+        "summary": (best.get("summary") or "")[:1500],
+        "notice_message_id": result.get("message_id"),
+    }
+    state.setdefault("items", {})[best["key"]] = {
+        "status": "queued",
+        "ts": stamp,
+        "title": best.get("title", "")[:200],
+        "source": best.get("source", ""),
+        "link": best.get("link", ""),
+        "message_id": result.get("message_id"),
+        "provider": "",
+        "chars": 0,
+    }
     state["last_draft_run"] = common.now_iso()
     common.prune_state(state)
     common.save_state_merged(state, baseline, args.state)
-    common.log("أُرسلت المسودة إلى المالك (message_id=%s)." % result.get("message_id"))
+    common.log("أُضيف الخبر إلى قائمة الصياغة وأُرسل تنبيه (message_id=%s)." % result.get("message_id"))
     return 0
 
 
@@ -196,4 +217,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except common.BotError as exc:
         common.fail(str(exc))
+
 
