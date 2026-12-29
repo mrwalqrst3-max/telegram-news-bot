@@ -1,5 +1,15 @@
 {
   "compose_queue": {
+    "17a126bdef40b5": {
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "notice_message_id": 21,
+      "published": "2026-12-29T15:00:00+00:00",
+      "source": "Google AI",
+      "status": "pending",
+      "summary": "Catch up on 60 major Google launches from 2026 month by month. See what's new in the full timeline. 60 of our biggest announcements in 2026 January 2026 brought new Gemini features to Gmail. December 2026 closed with two new Gemini models, Titanium and Helium. The months in between kept pace, packed with new models and hardware, as well as helpful updates across our products. For a look back on 2026 at Google, we rounded up 60 of our biggest announcements month by month. (And here are 70 great tips we shared in 2026, too.) We began 2026 by covering a lot of ground.",
+      "title": "60 of our biggest announcements in 2026",
+      "ts": "2026-12-29T20:20:42+00:00"
+    },
     "42998fc41373c1": {
       "composed_ts": "2026-12-29T18:07:23+00:00",
       "draft_key": "fec7e4570d0908",
@@ -122,6 +132,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T16:48:29+00:00"
     },
+    "17a126bdef40b5": {
+      "chars": 0,
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "message_id": 21,
+      "provider": "",
+      "source": "Google AI",
+      "status": "queued",
+      "title": "60 of our biggest announcements in 2026",
+      "ts": "2026-12-29T20:20:42+00:00"
+    },
     "2567d980c37281": {
       "channel_message_id": null,
       "chars": 2199,
@@ -238,7 +258,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T17:42:12+00:00",
+  "last_draft_run": "2026-12-29T20:20:42+00:00",
   "last_publish_run": "2026-12-29T20:20:06+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
