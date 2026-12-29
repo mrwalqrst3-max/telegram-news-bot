@@ -983,15 +983,18 @@ def _state_diff(base, cur):
     cur_items = cur.get("items") or {}
     base_drafts = base.get("drafts") or {}
     cur_drafts = cur.get("drafts") or {}
+    base_queue = base.get("compose_queue") or {}
+    cur_queue = cur.get("compose_queue") or {}
     items = {k for k, v in cur_items.items() if base_items.get(k) != v}
     drafts = {k for k, v in cur_drafts.items() if base_drafts.get(k) != v}
+    queue = {k for k, v in cur_queue.items() if base_queue.get(k) != v}
     removed = set(base_drafts) - set(cur_drafts)
     fields = {k for k, v in cur.items()
               if not isinstance(v, dict) and base.get(k) != v}
-    return items, drafts, removed, fields
+    return items, drafts, queue, removed, fields
 
 
-def _apply_diff(base, cur, items, drafts, removed, fields):
+def _apply_diff(base, cur, items, drafts, queue, removed, fields):
     for key in items:
         value = (cur.get("items") or {}).get(key)
         if value is not None:
@@ -1000,6 +1003,10 @@ def _apply_diff(base, cur, items, drafts, removed, fields):
         value = (cur.get("drafts") or {}).get(key)
         if value is not None:
             base.setdefault("drafts", {})[key] = value
+    for key in queue:
+        value = (cur.get("compose_queue") or {}).get(key)
+        if value is not None:
+            base.setdefault("compose_queue", {})[key] = value
     for key in removed:
         base.setdefault("drafts", {}).pop(key, None)
     for name in fields:
@@ -1020,11 +1027,11 @@ def save_state_merged(state, baseline, path=None, attempts=4):
         save_state(state, path)
         return copy.deepcopy(state)
 
-    items, drafts, removed, fields = _state_diff(baseline, state)
+    items, drafts, queue, removed, fields = _state_diff(baseline, state)
     for attempt in range(1, attempts + 1):
         _sync_from_remote()
         fresh = load_state(path)
-        merged = _apply_diff(fresh, state, items, drafts, removed, fields)
+        merged = _apply_diff(fresh, state, items, drafts, queue, removed, fields)
         prune_state(merged)
         save_state(merged, path)
         if _commit_and_push(path):
@@ -1121,4 +1128,5 @@ def local_time(dt):
 def fail(message, code=1):
     print("خطأ: " + message, file=sys.stderr, flush=True)
     sys.exit(code)
+
 
