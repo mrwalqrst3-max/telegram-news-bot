@@ -36,6 +36,16 @@
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "ts": "2026-12-29T13:22:25+00:00"
     },
+    "8f5e311dbe3680": {
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "notice_message_id": 23,
+      "published": "2026-12-29T15:00:00+00:00",
+      "source": "Google AI",
+      "status": "pending",
+      "summary": "See what's new. The latest AI news we announced in December 2026 Here’s a recap of some of our biggest updates from December, including Gemini Helium, Gemini Titanium, and Nano Banana 3. For more than 20 years, we’ve invested in machine learning and AI research, tools, and infrastructure to build products that make everyday life better for more people. Teams across Google are working on ways to unlock AI’s benefits in fields as wide-ranging as healthcare, crisis response, and education. To keep you posted on our progress, we're doing a regular roundup of Google's most recent AI news.",
+      "title": "The latest AI news we announced in December 2026",
+      "ts": "2026-12-29T23:03:41+00:00"
+    },
     "a2a1b4eb5669b1": {
       "composed_ts": "2026-12-29T16:15:39+00:00",
       "draft_key": "094a2dd862038a",
@@ -240,6 +250,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T10:25:08+00:00"
     },
+    "8f5e311dbe3680": {
+      "chars": 0,
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "message_id": 23,
+      "provider": "",
+      "source": "Google AI",
+      "status": "queued",
+      "title": "The latest AI news we announced in December 2026",
+      "ts": "2026-12-29T23:03:41+00:00"
+    },
     "a2a1b4eb5669b1": {
       "chars": 0,
       "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
@@ -283,7 +303,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T20:20:42+00:00",
+  "last_draft_run": "2026-12-29T23:03:41+00:00",
   "last_publish_run": "2026-12-29T23:03:39+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
