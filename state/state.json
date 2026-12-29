@@ -1,5 +1,15 @@
 {
   "compose_queue": {
+    "42998fc41373c1": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "notice_message_id": 19,
+      "published": "2026-12-29T16:52:04+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Forward-deployed AI engineering embeds engineers and AI agents directly with customers to ship production systems in days. The appeal is straightforward: knowledge compounds across teams, and each engagement should make the next one faster for every engineer, not only the one who did the work. In practice, when engineers rotate off, most of what they learned leaves with them. The next team rebuilds a frontend, authentication, an API layer, an agent runtime, memory, observability, and a security review before writing a single line of business logic.",
+      "title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "ts": "2026-12-29T17:42:12+00:00"
+    },
     "4489be778a72fa": {
       "composed_ts": "2026-12-29T13:25:34+00:00",
       "draft_key": "38409ced8b5516",
@@ -120,6 +130,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T13:26:15+00:00"
     },
+    "42998fc41373c1": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "message_id": 19,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "ts": "2026-12-29T17:42:12+00:00"
+    },
     "4489be778a72fa": {
       "chars": 0,
       "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
@@ -193,7 +213,7 @@
       "ts": "2026-12-29T07:05:42+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T16:13:22+00:00",
+  "last_draft_run": "2026-12-29T17:42:12+00:00",
   "last_publish_run": "2026-12-29T17:42:05+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
