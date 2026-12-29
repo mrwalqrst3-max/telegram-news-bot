@@ -1,17 +1,30 @@
 {
   "compose_queue": {
     "4489be778a72fa": {
+      "composed_ts": "2026-12-29T13:25:34+00:00",
+      "draft_key": "38409ced8b5516",
       "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
       "notice_message_id": 15,
       "published": "2026-12-28T16:00:00+00:00",
       "source": "Google AI",
-      "status": "pending",
+      "status": "composed",
       "summary": "Stick to your 2027 goals with Google Search. Use AI Mode and Canvas to manage budgets, build workouts, and plan trips. Get the details. 6 ways to stick to your 2027 resolutions with Search Resolutions are easy to make, but hard to keep. Here are six ways Search can help you save money, exercise more, and stick to your 2027 goals. We're sharing six ways Google Search and AI Mode can help you stick to your 2027 resolutions. By connecting your favorite Google tools, you can build custom workout routines, plan budget-friendly meals, track travel prices, and manage your personal finances. Head to AI Mode in Search today to organize your goals and turn your plans into action.",
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "ts": "2026-12-29T13:22:25+00:00"
     }
   },
   "drafts": {
+    "38409ced8b5516": {
+      "chars": 2436,
+      "link": "",
+      "message_id": 16,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nست طرق يقدّمها بحث Google لتثبيت قراراتك في 2027\n\nنشرت Google في 28 ديسمبر مقالاً يشرح كيف صار البحث و«الوضع الذكي» (AI Mode) يساعدان المستخدم على تحويل قرارات العام الجديد إلى خطة عملية: ميزانية، ورياضة، ولغة جديدة، وسفر، وطبخ منزلي. وتقول الشركة إن عمليات البحث عن قرارات العام الجديد في الولايات المتحدة تبلغ ذروتها في الأسبوع الأخير من ديسمبر ثم تبدأ بالانحدار من الأسبوع الثاني من يناير.\n\n1. المال: ربط Google Wallet بـ Personal Intelligence داخل AI Mode في البحث (مع خيار ربط الحساب عبر Plaid) لرسم محطات مالية، وكشف الإنفاق غير الضروري، ومراجعة الاشتراكات، والاستفادة من مكافآت البطاقات. الشركة تقول إن البحث عن «on a budget» بلغ أعلى مستوى له في 2026.\n2. الرياضة: أداة Canvas داخل AI Mode لبناء جدول تدريب مخصص، مع ربط YouTube Music لتشغيل قائمة تحفيزية.\n3. الخروج من الهاتف: البحث عن «كيف أستخدم هاتفي أقل» سُجّل أكثر من أي وقت في 2026؛ وAI Mode يجد دروساً محلية مثل نوادي التنس وورش الطبخ، وربط Google Calendar لوضعها في الجدول، وإيجاد تذاكر حفلات أو مباريات قريبة.\n4. اللغة: عبر Google Translate على iOS وAndroid تُنشئ جلسات استماع ومحادثة حسب مستواك وأهدافك من زر «practice».\n5. السفر: Flight Deals في Google Flights لاقتراح وجهات أرخص، وتحويل فكرة الرحلة إلى برنامج كامل عبر Canvas، وطلب تتبّع أسعار الرحلات، وفحص أسعار النقاط والأميال، وحجز الفنادق داخل AI Mode مع الدفع عبر Google Pay.\n6. الطبخ: في AI Mode اطلب مثلاً «خطة تحضير وجبات لثلاثة أيام بغداء صحي واقتصادي، مع قائمة تسوّق مرتبة حسب أقسام المتجر»، أو استخدم Search Live بكاميرا الهاتف لمساعدة فورية في المطبخ.\n\nشو تعمل، وهذه خطوات من المقال نفسه:\n1. افتح AI Mode في تطبيق البحث وابدأ بهدف واحد واضح هذا الأسبوع.\n2. إن أردت متابعة المال، فعّل ربط المحفظة (في الولايات المتحدة) وحدّد محطاتك المالية، والربط عبر Plaid اختياري.\n3. أنشئ جدول تدريب في Canvas، واربط التقويم لتصبح المواعيد فعلية لا نيّة.\n4. جرّب جلسة «practice» واحدة في Translate، أو اطلب من AI Mode تتبّع سعر رحلة تفكر بها.\n\nلازم تنبّه: ربط المحفظة مذكور للولايات المتحدة، وقد تتغير التوفّرية بحسب البلد والحساب. والملخصات في الصفحة منوّه عليها بأنها مولّدة بالذكاء الاصطناعي وأن هذه الميزات تجريبية. وأسعار الرحلات والنقاط متغيرة، فلا تعتمد على رقم واحد قبل الحجز.\n\nالمصدر: مدونة Google الرسمية، 28 ديسمبر 2026.\nhttps://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/\n\n#الذكاء_الاصطناعي #Google #إنتاجية #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T13:25:34+00:00"
+    },
     "7371fbceff0b95": {
       "channel_message_id": 206,
       "chars": 2297,
@@ -59,6 +72,16 @@
       "status": "ignored",
       "title": "الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud",
       "ts": "2026-12-26T16:56:06+00:00"
+    },
+    "38409ced8b5516": {
+      "chars": 2436,
+      "link": "",
+      "message_id": 16,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-29T13:25:34+00:00"
     },
     "4489be778a72fa": {
       "chars": 0,
