@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import re
 import time
 import os
 import sys
@@ -30,8 +31,15 @@ TRANSIENT_ROUNDS = 3
 
 
 def _is_transient(exc):
-    """هل الخطأ انقطاع شبكي مؤقت؟ (رفض تيليجرام أو خطأ منطقي ليس كذلك)"""
-    return "تعذر الاتصال بتيليجرام" in str(exc)
+    """هل الخطأ عابر يستحق إعادة المحاولة؟
+
+    يشمل انقطاع الاتصال، وأخطاء خادم تيليجرام 5xx (502/503/504) لأنها أعطال مؤقتة
+    عند تيليجرام نفسه. رفض 4xx (توكن أو طلب خاطئ) ليس عابراً ولا يُعاد.
+    """
+    text = str(exc)
+    if "تعذر الاتصال بتيليجرام" in text:
+        return True
+    return re.search(r'"error_code"\s*:\s*5\d\d', text) is not None
 
 
 def telegram_retry(method, payload=None, timeout=30, retries=TRANSIENT_RETRIES):
