@@ -1,5 +1,17 @@
 {
-  "drafts": {},
+  "drafts": {
+    "e9f115e0c32990": {
+      "chars": 731,
+      "link": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "message_id": 11,
+      "provider": "mymemory",
+      "source": "AWS Machine Learning",
+      "status": "drafted",
+      "text": "مرحباً بكم من قناة Obsidian Vanguard\n\n📰 نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)\n\nيبقى الاستدلال وحالة الجلسة على Amazon Bedrock، ويظل تنفيذ الأداة على الحوسبة التي تتحكم فيها، وتنطبق هويتك\nوأذوناتك الحالية. عادةً ما يعني إنشاء وكيل كتابة حلقة الوكيل وتشغيلها، وإنشاء مكان آمن له لتشغيل التعليمات\nالبرمجية، والحفاظ على مساحة تخزين لجلساته. توفر BMA هذه الحلقة كعرض مُدار، حيث تُشغِّل حزمة Codex من OpenAI\nعلى Amazon Bedrock. في هذا المنشور، نشرح ما هو الوكيل ونوضح كيفية عمل أتمتة مطابقة الفواتير (BMA) من خلال مثال\nتمثيلي واحد: فاتورة تصل في البداية بمبلغ يزيد بنسبة 15% عن أمر الشراء المعتمد الخاص بها. يقوم أحد الوكلاء…\n\n🔗 https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/\n\n#ذكاء_اصطناعي #أخبار_التقنية #تقنية #AWS",
+      "title": "نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)",
+      "ts": "2026-12-29T07:05:42+00:00"
+    }
+  },
   "items": {
     "2567d980c37281": {
       "channel_message_id": null,
@@ -20,9 +32,20 @@
       "status": "ignored",
       "title": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
       "ts": "2026-12-26T09:31:00+00:00"
+    },
+    "e9f115e0c32990": {
+      "channel_message_id": null,
+      "chars": 731,
+      "link": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "message_id": 11,
+      "provider": "mymemory",
+      "source": "AWS Machine Learning",
+      "status": "drafted",
+      "title": "نقدم لكم الوكلاء المُدارين من Amazon Bedrock لـ OpenAI (معاينة)",
+      "ts": "2026-12-29T07:05:42+00:00"
     }
   },
-  "last_draft_run": "2026-12-26T16:56:06+00:00",
+  "last_draft_run": "2026-12-29T07:05:42+00:00",
   "last_publish_run": "2026-12-29T07:05:42+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
