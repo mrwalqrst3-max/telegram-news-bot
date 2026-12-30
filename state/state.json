@@ -37,11 +37,13 @@
       "ts": "2026-12-29T13:22:25+00:00"
     },
     "8f5e311dbe3680": {
+      "composed_ts": "2026-12-30T04:19:47+00:00",
+      "draft_key": "a84e874f5b6bc0",
       "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "notice_message_id": 23,
       "published": "2026-12-29T15:00:00+00:00",
       "source": "Google AI",
-      "status": "pending",
+      "status": "composed",
       "summary": "See what's new. The latest AI news we announced in December 2026 Here’s a recap of some of our biggest updates from December, including Gemini Helium, Gemini Titanium, and Nano Banana 3. For more than 20 years, we’ve invested in machine learning and AI research, tools, and infrastructure to build products that make everyday life better for more people. Teams across Google are working on ways to unlock AI’s benefits in fields as wide-ranging as healthcare, crisis response, and education. To keep you posted on our progress, we're doing a regular roundup of Google's most recent AI news.",
       "title": "The latest AI news we announced in December 2026",
       "ts": "2026-12-29T23:03:41+00:00"
@@ -119,6 +121,17 @@
       "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nكيف بنت WEX بوابة MCP واحدة موحّدة تعرف هوية كل مستخدم وكل وكيل، على Amazon Bedrock AgentCore\n\nWEX، شركة عالمية في حلول الدفع الذكية، تُوصّل الآن نحو 6500 موظف وعدداً متزايداً من وكلاء الذكاء الاصطناعي بأنظمة الشركة عبر خدمة MCP واحدة مشتركة على Amazon Bedrock AgentCore، بالتعاون مع AWS Professional Services. الفكرة: كل طلب يحمل هوية من Okta، وكل عملية تُنفَّذ باسم شخص تعمل بصلاحياته، لا بحساب خدمة مشترك.\n\nقبل ذلك كان كل فريق يبني اتصالاته الخاصة بـ Jira وGitHub وGoogle Workspace بمصادقة غير متسقة ورموز وصول على الأجهزة، والوكلاء يعملون على منصات لا تتحكم بها الشركة مركزياً.\n\n1. بوابة لكل نطاق خدمة: بوابات مستقلة لـ Atlassian وGitHub وGoogle Workspace وSplunk وغيرها، وأكثر من 20 بوابة في الإنتاج.\n2. فصل هوية الدخول عن صلاحيات الأنظمة النهائية: الرمز الذي تقبله البوابة ليس صلاحية يقبلها Jira أو GitHub؛ Okta يثبت من المتصل، وAgentCore identity يجلب الصلاحية المناسبة للنظام.\n3. موافقة واحدة لكل مستخدم ولكل مزوّد، وبعدها تُخزَّن الصلاحية في خزنة رموز وتُجدَّد تلقائياً.\n4. كل شيء كود: البوابات والمزوّدون والأهداف وسياسات Cedar وحدات Terraform في مستودع واحد، والسياسة تُشحن مع الأداة في طلب سحب واحد.\n5. النتائج من المصدر: في 90 يوماً حتى 1 ديسمبر 2026، نفّذت بوابات الإنتاج نحو 14.2 مليون طلب MCP، منها نحو 994 ألف استدعاء أداة، ونحو 691 ألفاً منها في آخر 30 يوماً، بلا أخطاء نظام.\n\nشو تعمل، وهذه خطوات مستخلصة من تجربة WEX الرسمية:\n1. افصل دائماً بين هوية الدخول والصلاحية النهائية، ولا تفترض أن رمزاً مقبولاً عند بوابتك مقبول عند النظام الهدف.\n2. قسّم البوابات بحسب نطاق الخدمة من البداية؛ استقلال الأعطال والسياسات كان أرخص من إدارة بوابات أقل.\n3. أطلق سياسات Cedar في وضع التسجيل أولاً، وراجع ما كانت ستمنعه قبل تشغيل الإنفاذ نطاقاً بنطاق.\n4. أنجز موافقة المستخدم مرة واحدة مقدماً، لأن نوافذ الموافقة داخل المحادثة أو بيئة التطوير سهلة الفوات.\n5. اعتبر طلب السحب آخر خطوة لا كل العمل: اختيار المسار والصلاحيات والسياسة يحتاج اتفاقاً مع مالك النظام.\n\nلازم تنبّه: سياسات Cedar في WEX تعمل اليوم بوضع التسجيل فقط، والإنفاذ يُفعّل تدريجياً نطاقاً بعد نطاق، فلا تفترض أنها تمنع شيئاً بعد. والأخطاء من جهة العميل مثل انتهاء الرمز أو مدخل غير صالح كانت نحو 2.6% من الطلبات. والأرقام هي أرقام WEX نفسها عن نافذة 90 يوماً محددة.\n\nالمصدر: مدونة Amazon Machine Learning الرسمية، 28 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/\n\n#أمن_المعلومات #الذكاء_الاصطناعي #AmazonBedrock #MCP",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T10:25:08+00:00"
+    },
+    "a84e874f5b6bc0": {
+      "chars": 2492,
+      "link": "",
+      "message_id": 24,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nGoogle تختتم ديسمبر: Helium وTitanium وNano Banana 3\n\nنشرت مدونة Google في 29 ديسمبر حصيلة إعلانات ديسمبر: موجة نماذج أسرع وأرخص وأكثر تخصصاً، مع تحديثات للصور والموسيقى والصوت وأجهزة جديدة.\n\n1. Gemini Helium: يطابق أعلى درجات الذكاء لدى Hydrogen مع أقل بأكثر من 40% من رموز الإخراج، وتقول الشركة إنه يخفض تكاليف البرمجة الحيّة 20 إلى 30% في اختباراتها الداخلية.\n2. Gemini Titanium: نموذج للدفاع السيبراني، اكتشف 5 أضعاف الثغرات المؤكَّدة مقارنة بنماذج فئته، وكشف لدى Wiz ثغرة وصول غير مُصادَق خلال 15 دقيقة بينما لم تجدها 370 ساعة عمل سابقة للوكلاء.\n3. Nano Banana 3: تحرير على مستوى العنصر الواحد، وطبقات قابلة للتعديل، وخلفيات شفافة، وتكبير حتى 8K.\n4. Lyria 4: يقسّم الأغنية إلى مقاطع موقوتة ويعرّف الآلات، فتعدّل مقطعاً أو مساراً دون إعادة العمل كله.\n5. Gemini Live Duplex 1: أول نموذج ثنائي الاتجاه بالكامل يرى ويسمع ويتكلم في الوقت نفسه.\n6. نماذج نسخ الصوت: Transcribe Live 1 للبث الحيّ بـ88 لغة، وTranscribe 1 لملفات حتى ثماني ساعات بـ93 لغة مع طوابع زمنية وفصل المتحدثين.\n7. Gemini Decision 2: يعطي درجات احتمالية مباشرة بدل كتابة الجواب، بارتفاع 13 نقطة في مؤشر Artificial Analysis، وبسعر 0.10 دولار لكل مليون رمز إدخال بلا رسوم على الإخراج.\n8. وكيل Gemini لمهام اليوم: ينبّه للبريد العاجل وينسّق المواعيد وينفّذ مهاماً في الخلفية، ونسخته للعمل توسّعت عالمياً مع خيار إداري لإضافة نماذج Anthropic وOpenAI.\n9. Gemini Notebook: تقول Google إنه خفّض التهويلات بنسبة 93% وصار أسرع في الاستعلامات بنسبة 33%.\n10. أجهزة وإبداع: نظارة ذكية مع Gentle Monster وWarby Parker وSamsung، وPillowfort لبناء ألعاب، وFlow لفيديو حتى 60 ثانية، وCellGemma وMedGemma 2 للبحث الصحي.\n\nشو تعمل:\n1. جرّب Helium في AI Studio أو Gemini API إن كانت التكلفة أو السرعة تهمّك.\n2. للمشاريع البرمجية الحسّاسة، اطّلع على Titanium لكنه متاح لشركاء معتمدين فقط عبر Fairwind Beacon.\n3. استخدم Nano Banana 3 للصور التي تحتاج تعديل عنصر واحد، وLyria 4 للموسيقى داخل Flow Music.\n4. راقب ميزة الذكاء في Chrome وGemini Notebook إن كنت تبحث في مصادر كثيرة.\n\nلازم تنبّه: الأرقام من Google عن اختباراتها الداخلية أو لدى شركائها، وليست تقييماً مستقلاً. والتوفّر يختلف بحسب البلد والاشتراك؛ Titanium لشركاء معتمدين، وFlow لمشتركي AI Ultra، وHelium في AI Mode لمشتركي Pro وUltra. والأسعار قابلة للتغيير.\n\nالمصدر: مدونة Google الرسمية، 29 ديسمبر 2026.\nhttps://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/\n\n#الذكاء_الاصطناعي #Google #Gemini #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T04:19:47+00:00"
     },
     "e9f115e0c32990": {
       "chars": 731,
@@ -269,6 +282,16 @@
       "status": "queued",
       "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
       "ts": "2026-12-29T16:13:22+00:00"
+    },
+    "a84e874f5b6bc0": {
+      "chars": 2492,
+      "link": "",
+      "message_id": 24,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T04:19:47+00:00"
     },
     "c889e5234a1005": {
       "chars": 0,
