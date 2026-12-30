@@ -61,11 +61,13 @@
       "ts": "2026-12-29T16:13:22+00:00"
     },
     "d9df964af7d614": {
+      "composed_ts": "2026-12-30T07:33:56+00:00",
+      "draft_key": "c425e0ce79ecbc",
       "link": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
       "notice_message_id": 25,
       "published": "2026-12-29T16:50:05+00:00",
       "source": "AWS Machine Learning",
-      "status": "pending",
+      "status": "composed",
       "summary": "Coding agents have moved beyond the developer’s laptop. Today they also run unattended in remote environments: inside autonomous agentic software factories, in continuous integration (CI) pipelines, or in response to a ticket or a failing test. The related post Hosting coding agents on Amazon Bedrock AgentCore shows how to give these agents a safe place to run. This post covers the other half: how they get governed access to the models that power them through Amazon Bedrock AgentCore gateway inference targets. Large enterprises often route model traffic through a central large language model (LLM) gateway that authenticates every caller against the enterprise identity provider (IdP).",
       "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
       "ts": "2026-12-30T07:18:54+00:00"
@@ -143,6 +145,17 @@
       "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nGoogle تختتم ديسمبر: Helium وTitanium وNano Banana 3\n\nنشرت مدونة Google في 29 ديسمبر حصيلة إعلانات ديسمبر: موجة نماذج أسرع وأرخص وأكثر تخصصاً، مع تحديثات للصور والموسيقى والصوت وأجهزة جديدة.\n\n1. Gemini Helium: يطابق أعلى درجات الذكاء لدى Hydrogen مع أقل بأكثر من 40% من رموز الإخراج، وتقول الشركة إنه يخفض تكاليف البرمجة الحيّة 20 إلى 30% في اختباراتها الداخلية.\n2. Gemini Titanium: نموذج للدفاع السيبراني، اكتشف 5 أضعاف الثغرات المؤكَّدة مقارنة بنماذج فئته، وكشف لدى Wiz ثغرة وصول غير مُصادَق خلال 15 دقيقة بينما لم تجدها 370 ساعة عمل سابقة للوكلاء.\n3. Nano Banana 3: تحرير على مستوى العنصر الواحد، وطبقات قابلة للتعديل، وخلفيات شفافة، وتكبير حتى 8K.\n4. Lyria 4: يقسّم الأغنية إلى مقاطع موقوتة ويعرّف الآلات، فتعدّل مقطعاً أو مساراً دون إعادة العمل كله.\n5. Gemini Live Duplex 1: أول نموذج ثنائي الاتجاه بالكامل يرى ويسمع ويتكلم في الوقت نفسه.\n6. نماذج نسخ الصوت: Transcribe Live 1 للبث الحيّ بـ88 لغة، وTranscribe 1 لملفات حتى ثماني ساعات بـ93 لغة مع طوابع زمنية وفصل المتحدثين.\n7. Gemini Decision 2: يعطي درجات احتمالية مباشرة بدل كتابة الجواب، بارتفاع 13 نقطة في مؤشر Artificial Analysis، وبسعر 0.10 دولار لكل مليون رمز إدخال بلا رسوم على الإخراج.\n8. وكيل Gemini لمهام اليوم: ينبّه للبريد العاجل وينسّق المواعيد وينفّذ مهاماً في الخلفية، ونسخته للعمل توسّعت عالمياً مع خيار إداري لإضافة نماذج Anthropic وOpenAI.\n9. Gemini Notebook: تقول Google إنه خفّض التهويلات بنسبة 93% وصار أسرع في الاستعلامات بنسبة 33%.\n10. أجهزة وإبداع: نظارة ذكية مع Gentle Monster وWarby Parker وSamsung، وPillowfort لبناء ألعاب، وFlow لفيديو حتى 60 ثانية، وCellGemma وMedGemma 2 للبحث الصحي.\n\nشو تعمل:\n1. جرّب Helium في AI Studio أو Gemini API إن كانت التكلفة أو السرعة تهمّك.\n2. للمشاريع البرمجية الحسّاسة، اطّلع على Titanium لكنه متاح لشركاء معتمدين فقط عبر Fairwind Beacon.\n3. استخدم Nano Banana 3 للصور التي تحتاج تعديل عنصر واحد، وLyria 4 للموسيقى داخل Flow Music.\n4. راقب ميزة الذكاء في Chrome وGemini Notebook إن كنت تبحث في مصادر كثيرة.\n\nلازم تنبّه: الأرقام من Google عن اختباراتها الداخلية أو لدى شركائها، وليست تقييماً مستقلاً. والتوفّر يختلف بحسب البلد والاشتراك؛ Titanium لشركاء معتمدين، وFlow لمشتركي AI Ultra، وHelium في AI Mode لمشتركي Pro وUltra. والأسعار قابلة للتغيير.\n\nالمصدر: مدونة Google الرسمية، 29 ديسمبر 2026.\nhttps://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/\n\n#الذكاء_الاصطناعي #Google #Gemini #أخبار_التقنية",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-30T06:35:05+00:00"
+    },
+    "c425e0ce79ecbc": {
+      "chars": 2485,
+      "link": "",
+      "message_id": 26,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nوكيل برمجي بلا إنسان ولا متصفح: وصول مُحكَم للنماذج عبر Amazon Bedrock AgentCore\n\nنشرت مدونة AWS في 29 ديسمبر مقالاً يشرح كيف تحصل وكلاء البرمجة التي تعمل بلا إشراف، في خطوط التكامل المستمر أو رداً على تذكرة، على هوية خاصة بها ووصول منظّم إلى النماذج، بلا تسجيل دخول تفاعلي.\n\n1. المشكلة: الوكيل غير المراقب يحتاج هوية جهاز مستقلة، ولا شيء في مساره يجوز أن يعتمد على تسجيل دخول بالمتصفح.\n2. الحل: منح بيانات اعتماد العميل في OAuth 2.0، تدفّق آلة-إلى-آلة: تسجّل كل وكيل أو فئة وكلاء كعميل في مزوّد الهوية، فيستبدل معرّفه وسرّه برمز JWT قصير العمر.\n3. المكسب: لا إنسان في الحلقة (نداء HTTPS واحد)، وهوية واحدة مع بقية الأحمال مثل Okta أو Cognito، وصلاحيات Bedrock على دور البوابة وحده، ونطاق ضيق يُلغى بتعطيل عميل واحد.\n4. AgentCore Gateway بوابة مُدارة: تتحقق من الرمز عبر مُصرّح JWT يشير إلى مزوّد الهوية، ثم يمرّر هدف الاستدلال بموصّل bedrock-mantle الطلب إلى Bedrock موقّعاً بدور البوابة. وتخدم Anthropic Messages API، فيُضبط Claude Code كنقطة متوافقة مع Anthropic.\n5. العينة في agentcore-samples: setup.py ينشئ مجمع Cognito ونطاق bedrock-gateway/invoke وعميلاً بمنح client_credentials والبوابة وهدف mantle، وverify.py يتحقق من التخزين المؤقت والتفكير الموسّع وإدخال الصور والأدوات، وdeploy.py يبني صورة ARM64 على ECR وينشئ runtime.\n6. إعدادات Claude Code ثلاثة: ANTHROPIC_BASE_URL، وANTHROPIC_AUTH_TOKEN يحمل الرمز، وCLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1. ويُحذّر من apiKeyHelper لأنه يرسل الاعتماد في ترويستين فترفضه البوابة. والنماذج تُعنون بمعرّف مؤهّل مثل mantle/anthropic.claude-sonnet-5.\n\nشو تعمل، وهذه خطوات من المقال:\n1. سجّل لكل فئة وكلاء عميل OAuth بمنح client_credentials ونطاق ضيق، وامنح صلاحيات Bedrock لدور البوابة وحده.\n2. جرّب العينة بالترتيب: setup.py ثم verify.py ثم deploy.py.\n3. نظّف الموارد بـcleanup.py لتجنّب التكاليف.\n\nلازم تنبّه: المقال متقدم ويفترض حساب AWS وصلاحية النماذج في منطقتك، ولـIdP مؤسسي غير Cognito وجّه المُصرّح إلى رابط OpenID Connect. وصلاحيتا bedrock-mantle:ListModels وCreateInference ليستا ضمن bedrock:*، وبدون ListModels يفشل اكتشاف النماذج. والـruntime يحتاج صور linux/arm64 ويثبّت digest الصورة، فلا يكفي :latest بل update.py. وسجل CloudWatch يحتوي نص المطالبات.\n\nالمصدر: مدونة AWS للتعلم الآلي، 29 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/\n\n#الذكاء_الاصطناعي #AWS #Bedrock #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T07:33:56+00:00"
     },
     "e9f115e0c32990": {
       "chars": 731,
@@ -304,6 +317,16 @@
       "status": "published",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-30T06:35:05+00:00"
+    },
+    "c425e0ce79ecbc": {
+      "chars": 2485,
+      "link": "",
+      "message_id": 26,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T07:33:56+00:00"
     },
     "c889e5234a1005": {
       "chars": 0,
