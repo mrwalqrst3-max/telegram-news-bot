@@ -95,6 +95,16 @@
       "summary": "Coding agents have moved beyond the developer’s laptop. Today they also run unattended in remote environments: inside autonomous agentic software factories, in continuous integration (CI) pipelines, or in response to a ticket or a failing test. The related post Hosting coding agents on Amazon Bedrock AgentCore shows how to give these agents a safe place to run. This post covers the other half: how they get governed access to the models that power them through Amazon Bedrock AgentCore gateway inference targets. Large enterprises often route model traffic through a central large language model (LLM) gateway that authenticates every caller against the enterprise identity provider (IdP).",
       "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
       "ts": "2026-12-30T07:18:54+00:00"
+    },
+    "dcde6eacf21410": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+      "notice_message_id": 31,
+      "published": "2026-12-30T16:30:52+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Figure 1: Welcome to the first-ever AWS Quick User Group in India. Taurus-1, Bengaluru, October 13, 2026.",
+      "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+      "ts": "2026-12-30T20:03:00+00:00"
     }
   },
   "drafts": {
@@ -427,6 +437,16 @@
       "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
       "ts": "2026-12-30T07:18:54+00:00"
     },
+    "dcde6eacf21410": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+      "message_id": 31,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+      "ts": "2026-12-30T20:03:00+00:00"
+    },
     "dd4f65894cf05f": {
       "channel_message_id": 215,
       "chars": 2500,
@@ -461,7 +481,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-30T17:41:55+00:00",
+  "last_draft_run": "2026-12-30T20:03:00+00:00",
   "last_publish_run": "2026-12-30T20:02:42+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
