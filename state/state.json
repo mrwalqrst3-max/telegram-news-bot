@@ -59,6 +59,16 @@
       "summary": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they found with this great new Mythos model was something that I was responsible for. That is just crazy. He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
       "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
       "ts": "2026-12-29T16:13:22+00:00"
+    },
+    "d9df964af7d614": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "notice_message_id": 25,
+      "published": "2026-12-29T16:50:05+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Coding agents have moved beyond the developer’s laptop. Today they also run unattended in remote environments: inside autonomous agentic software factories, in continuous integration (CI) pipelines, or in response to a ticket or a failing test. The related post Hosting coding agents on Amazon Bedrock AgentCore shows how to give these agents a safe place to run. This post covers the other half: how they get governed access to the models that power them through Amazon Bedrock AgentCore gateway inference targets. Large enterprises often route model traffic through a central large language model (LLM) gateway that authenticates every caller against the enterprise identity provider (IdP).",
+      "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+      "ts": "2026-12-30T07:18:54+00:00"
     }
   },
   "drafts": {
@@ -305,6 +315,16 @@
       "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
       "ts": "2026-12-29T10:19:20+00:00"
     },
+    "d9df964af7d614": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "message_id": 25,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+      "ts": "2026-12-30T07:18:54+00:00"
+    },
     "e9f115e0c32990": {
       "channel_message_id": null,
       "chars": 731,
@@ -328,7 +348,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-29T23:03:41+00:00",
+  "last_draft_run": "2026-12-30T07:18:54+00:00",
   "last_publish_run": "2026-12-30T07:18:34+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
