@@ -12,6 +12,16 @@
       "title": "60 of our biggest announcements in 2026",
       "ts": "2026-12-29T20:20:42+00:00"
     },
+    "38fd1b18e82518": {
+      "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "notice_message_id": 27,
+      "published": "2026-12-30T16:00:00+00:00",
+      "source": "GitHub",
+      "status": "pending",
+      "summary": "When you give several coding agents work in the same repository, you may hear yourself ask some familiar questions: How do I keep changes separate? Who checks the work? And what happens when everyone tries to push at once? As the content manager of the GitHub Blog, I have a front-row seat to what's happening at GitHub and what you all are most interested in exploring. I saw these questions run through some of our most-read stories of 2026. You read about how agents remember what they learn and when it helps to get a second opinion. You also explored Git and Git architecture. Lots of readers returned to the basics.",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "ts": "2026-12-30T16:06:09+00:00"
+    },
     "42998fc41373c1": {
       "composed_ts": "2026-12-29T18:07:23+00:00",
       "draft_key": "fec7e4570d0908",
@@ -225,6 +235,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T13:26:15+00:00"
     },
+    "38fd1b18e82518": {
+      "chars": 0,
+      "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "message_id": 27,
+      "provider": "",
+      "source": "GitHub",
+      "status": "queued",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "ts": "2026-12-30T16:06:09+00:00"
+    },
     "42998fc41373c1": {
       "chars": 0,
       "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
@@ -371,7 +391,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-30T07:18:54+00:00",
+  "last_draft_run": "2026-12-30T16:06:09+00:00",
   "last_publish_run": "2026-12-30T16:06:09+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
