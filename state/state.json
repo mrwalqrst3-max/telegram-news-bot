@@ -13,11 +13,13 @@
       "ts": "2026-12-29T20:20:42+00:00"
     },
     "38fd1b18e82518": {
+      "composed_ts": "2026-12-30T16:10:21+00:00",
+      "draft_key": "dd4f65894cf05f",
       "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
       "notice_message_id": 27,
       "published": "2026-12-30T16:00:00+00:00",
       "source": "GitHub",
-      "status": "pending",
+      "status": "composed",
       "summary": "When you give several coding agents work in the same repository, you may hear yourself ask some familiar questions: How do I keep changes separate? Who checks the work? And what happens when everyone tries to push at once? As the content manager of the GitHub Blog, I have a front-row seat to what's happening at GitHub and what you all are most interested in exploring. I saw these questions run through some of our most-read stories of 2026. You read about how agents remember what they learn and when it helps to get a second opinion. You also explored Git and Git architecture. Lots of readers returned to the basics.",
       "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
       "ts": "2026-12-30T16:06:09+00:00"
@@ -166,6 +168,17 @@
       "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nوكيل برمجي بلا إنسان ولا متصفح: وصول مُحكَم للنماذج عبر Amazon Bedrock AgentCore\n\nنشرت مدونة AWS في 29 ديسمبر مقالاً يشرح كيف تحصل وكلاء البرمجة التي تعمل بلا إشراف، في خطوط التكامل المستمر أو رداً على تذكرة، على هوية خاصة بها ووصول منظّم إلى النماذج، بلا تسجيل دخول تفاعلي.\n\n1. المشكلة: الوكيل غير المراقب يحتاج هوية جهاز مستقلة، ولا شيء في مساره يجوز أن يعتمد على تسجيل دخول بالمتصفح.\n2. الحل: منح بيانات اعتماد العميل في OAuth 2.0، تدفّق آلة-إلى-آلة: تسجّل كل وكيل أو فئة وكلاء كعميل في مزوّد الهوية، فيستبدل معرّفه وسرّه برمز JWT قصير العمر.\n3. المكسب: لا إنسان في الحلقة (نداء HTTPS واحد)، وهوية واحدة مع بقية الأحمال مثل Okta أو Cognito، وصلاحيات Bedrock على دور البوابة وحده، ونطاق ضيق يُلغى بتعطيل عميل واحد.\n4. AgentCore Gateway بوابة مُدارة: تتحقق من الرمز عبر مُصرّح JWT يشير إلى مزوّد الهوية، ثم يمرّر هدف الاستدلال بموصّل bedrock-mantle الطلب إلى Bedrock موقّعاً بدور البوابة. وتخدم Anthropic Messages API، فيُضبط Claude Code كنقطة متوافقة مع Anthropic.\n5. العينة في agentcore-samples: setup.py ينشئ مجمع Cognito ونطاق bedrock-gateway/invoke وعميلاً بمنح client_credentials والبوابة وهدف mantle، وverify.py يتحقق من التخزين المؤقت والتفكير الموسّع وإدخال الصور والأدوات، وdeploy.py يبني صورة ARM64 على ECR وينشئ runtime.\n6. إعدادات Claude Code ثلاثة: ANTHROPIC_BASE_URL، وANTHROPIC_AUTH_TOKEN يحمل الرمز، وCLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1. ويُحذّر من apiKeyHelper لأنه يرسل الاعتماد في ترويستين فترفضه البوابة. والنماذج تُعنون بمعرّف مؤهّل مثل mantle/anthropic.claude-sonnet-5.\n\nشو تعمل، وهذه خطوات من المقال:\n1. سجّل لكل فئة وكلاء عميل OAuth بمنح client_credentials ونطاق ضيق، وامنح صلاحيات Bedrock لدور البوابة وحده.\n2. جرّب العينة بالترتيب: setup.py ثم verify.py ثم deploy.py.\n3. نظّف الموارد بـcleanup.py لتجنّب التكاليف.\n\nلازم تنبّه: المقال متقدم ويفترض حساب AWS وصلاحية النماذج في منطقتك، ولـIdP مؤسسي غير Cognito وجّه المُصرّح إلى رابط OpenID Connect. وصلاحيتا bedrock-mantle:ListModels وCreateInference ليستا ضمن bedrock:*، وبدون ListModels يفشل اكتشاف النماذج. والـruntime يحتاج صور linux/arm64 ويثبّت digest الصورة، فلا يكفي :latest بل update.py. وسجل CloudWatch يحتوي نص المطالبات.\n\nالمصدر: مدونة AWS للتعلم الآلي، 29 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/\n\n#الذكاء_الاصطناعي #AWS #Bedrock #أخبار_التقنية",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-30T07:33:56+00:00"
+    },
+    "dd4f65894cf05f": {
+      "chars": 2500,
+      "link": "",
+      "message_id": 28,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nأكثر ما قرأه المطورون في 2026: وكلاء البرمجة وGit من الداخل\n\nنشرت مدونة GitHub في 30 ديسمبر قائمة بأكثر مقالاتها قراءة في 2026، وتحت عنوان واحد يتكرر: عندما تعمل عدة وكلاء برمجة في المستودع نفسه، كيف تُبقي التغييرات منفصلة، ومن يراجع، وماذا يحدث حين يدفع الجميع في الوقت نفسه؟\n\n1. إدخال وكيل إلى تطبيقك: Copilot SDK يمنح أداتك وكيلاً يخطط وينادي الأدوات ويعدّل الملفات.\n2. الأتمتة داخل المستودع: Agentic Workflows يشغّل وكيل برمجة في GitHub Actions لمهام متكررة مثل فرز المشكلات أو تحديث الوثائق.\n3. ذاكرة الوكيل: مقال نظام ذاكرة للوكلاء في Copilot يشرح كيف يتشارك وكيل البرمجة وسطر الأوامر ومراجعة الكود ما تعلّموه.\n4. توزيع العمل بين النماذج: HydraFusion اختبر تقسيم عمل البرمجة على عدة نماذج، وخرج منه Copilot Fusion الذي يختار النموذج وطريقة العمل ومقدار التفكير أثناء المهمة، وحلّ أولاً في مؤشر Artificial Analysis للوكلاء البرمجيين.\n5. رأي ثانٍ: ميزة Rubber Duck في Copilot CLI تجعل نموذجاً من عائلة مختلفة يراجع عمل الأول.\n6. نقل الوكيل إلى Rust: فريق Copilot نقل بيئة تشغيل الوكيل إلى Rust بمساعدة الأداة التي كان يعيد بناءها.\n7. Git للمستخدم: أشجار العمل worktrees لفتح فروع في مجلدات منفصلة، وملخص Git 2.54 وفيه طريقة تجريبية لإعادة صياغة الالتزامات أو تقسيمها وضبط الخطافات بلا سكربتات في كل مستودع.\n8. البنية والتوسّع: مقال بنية تخزين Git الجديدة يشرح دفع آلاف الوكلاء إلى المستودع نفسه؛ كائنات Git غير القابلة للتغيير لا تحتاج تنسيقاً، أما تحديث الفرع أو الوسم فيحتاج.\n9. Octoverse 2026: 17.9 مليار عملية دفع و34.3 مليار التزام في 12 شهراً حتى 30 سبتمبر، مع ارتفاع حاد في العمل الذي يقوده الوكلاء.\n\nشو تعمل، وهذه خطوات من المقال:\n1. إن كنت تبني أداة فابدأ بـCopilot SDK، وإن كان العمل داخل مستودع فجرّب Agentic Workflows لمهمة متكررة واحدة.\n2. استخدم worktrees لفصل الفروع في مجلدات منفصلة عند نقل مهمة بين وكيل وإنسان.\n3. جرّب Rubber Duck حين تحتاج مراجعة من نموذج مختلف قبل الدمج.\n4. اقرأ ملخص Git 2.54 قبل التحديث، فطريقة إعادة صياغة الالتزامات الجديدة تجريبية.\n\nلازم تنبّه: هذه قائمة مدونة GitHub عن أكثر مقالاتها قراءة، فهي اختيار الشركة لا تصنيف مستقل، والأرقام من تقرير Octoverse الخاص بها. وبعض ما فيها جديد أو تجريبي ويختلف توفّره بحسب الخطة والبلد، مثل SDK وWorkflows وRubber Duck، فتحقق من الوثائق قبل الاعتماد عليه.\n\nالمصدر: مدونة GitHub، 30 ديسمبر 2026.\nhttps://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/\n\n#الذكاء_الاصطناعي #GitHub #Copilot #Git #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T16:10:21+00:00"
     },
     "e9f115e0c32990": {
       "chars": 731,
@@ -367,6 +380,16 @@
       "status": "queued",
       "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
       "ts": "2026-12-30T07:18:54+00:00"
+    },
+    "dd4f65894cf05f": {
+      "chars": 2500,
+      "link": "",
+      "message_id": 28,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-30T16:10:21+00:00"
     },
     "e9f115e0c32990": {
       "channel_message_id": null,
