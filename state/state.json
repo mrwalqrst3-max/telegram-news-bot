@@ -12,6 +12,16 @@
       "title": "60 of our biggest announcements in 2026",
       "ts": "2026-12-29T20:20:42+00:00"
     },
+    "292bf4b3ca3816": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "notice_message_id": 29,
+      "published": "2026-12-30T16:32:47+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Dropbox, a file sharing and collaboration company serving over 700 million registered users, used AWS Quick to transform the product launch process for its product teams. Content for each launch spanned more than 20 systems, including JIRA, Confluence, Figma, internal wikis, Google Suite, Dropbox Paper, Slack threads, and API documentation. Creating release notes, FAQs, support guides, and training materials from these sources involved hours of collective effort per release. With frequent releases, teams across product, engineering, QA, support, and marketing shared this work.",
+      "title": "Dropbox transforms product launch process with AWS Quick",
+      "ts": "2026-12-30T17:41:55+00:00"
+    },
     "38fd1b18e82518": {
       "composed_ts": "2026-12-30T16:10:21+00:00",
       "draft_key": "dd4f65894cf05f",
@@ -239,6 +249,16 @@
       "title": "الترميز خلف الفجوة الهوائية، والشحن بسرعة السحابة: تجربة مطور البرامج من الطرف العلوي مع Google Antigravity على Google Distributed Cloud",
       "ts": "2026-12-26T16:56:06+00:00"
     },
+    "292bf4b3ca3816": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "message_id": 29,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "Dropbox transforms product launch process with AWS Quick",
+      "ts": "2026-12-30T17:41:55+00:00"
+    },
     "38409ced8b5516": {
       "channel_message_id": 208,
       "chars": 2436,
@@ -418,7 +438,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-30T16:06:09+00:00",
+  "last_draft_run": "2026-12-30T17:41:55+00:00",
   "last_publish_run": "2026-12-30T17:41:39+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
