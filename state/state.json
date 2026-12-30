@@ -36,6 +36,16 @@
       "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
       "ts": "2026-12-30T16:06:09+00:00"
     },
+    "3e6002aa0527be": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "notice_message_id": 33,
+      "published": "2026-12-30T19:26:23+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Senpex, a last-mile delivery platform operating across the United States and Canada, built a self-serve logistics agent on Amazon Bedrock AgentCore. Its dispatchers now get answers from live operational data in plain language, often in under 60 seconds. Senpex manages hundreds of active drivers and thousands of daily orders. At that scale, knowing which orders are at risk of breaching their service-level agreement (SLA) can decide whether a delivery arrives on time. Before this project, getting that answer meant waiting for a developer to write a database query.",
+      "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+      "ts": "2026-12-30T21:47:36+00:00"
+    },
     "42998fc41373c1": {
       "composed_ts": "2026-12-29T18:07:23+00:00",
       "draft_key": "fec7e4570d0908",
@@ -329,6 +339,16 @@
       "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
       "ts": "2026-12-30T16:06:09+00:00"
     },
+    "3e6002aa0527be": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "message_id": 33,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+      "ts": "2026-12-30T21:47:36+00:00"
+    },
     "42998fc41373c1": {
       "chars": 0,
       "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
@@ -508,7 +528,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-30T20:03:00+00:00",
+  "last_draft_run": "2026-12-30T21:47:36+00:00",
   "last_publish_run": "2026-12-30T21:47:31+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
