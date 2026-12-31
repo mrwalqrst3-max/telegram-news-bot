@@ -97,11 +97,13 @@
       "ts": "2026-12-29T16:13:22+00:00"
     },
     "b712c759b280a7": {
+      "composed_ts": "2026-12-31T06:45:30+00:00",
+      "draft_key": "c9b404aa3d628d",
       "link": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
       "notice_message_id": 35,
       "published": "2026-12-30T23:30:18+00:00",
       "source": "AWS Machine Learning",
-      "status": "pending",
+      "status": "composed",
       "summary": "You can now find the best way to serve a large language model (LLM) on your own HyperPod cluster, measured against your own traffic, with automated deployment and load testing. When you serve LLMs on an Amazon SageMaker HyperPod cluster, you pay for every instance whether or not your serving setup uses its full capacity. Throughput and response speed depend on five settings you choose per model: the serving container, the number of GPUs one model copy spans (tensor parallelism), whether to use speculative decoding, the number of model copies per instance, and the number of requests each copy takes at once.",
       "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
       "ts": "2026-12-31T06:43:11+00:00"
@@ -251,6 +253,17 @@
       "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nSenpex: سؤال بلغة عادية بدل استعلام SQL، وجواب في أقل من دقيقة\n\nنشرت مدونة AWS في 30 ديسمبر حالة عملية لمنصة التوصيل Senpex العاملة في الولايات المتحدة وكندا، وتدير مئات السائقين وآلاف الطلبات يومياً. كانت معرفة أي طلب مهدَّد بخرق اتفاقية مستوى الخدمة تحتاج مطوّراً يكتب استعلاماً على مستودع البيانات، فيأتي الجواب بعد دقائق إلى ساعات.\n\n1. ما بُني: خادم MCP للذكاء اللوجستي بـPython وإطار FastMCP على Amazon Bedrock AgentCore، بناه شريك AWS «New Math Data»، ويتصل به الموظفون من عملاء يدعمون MCP مثل Claude عبر رابط التشغيل.\n2. التشغيل المُدار: الحاوية في Amazon ECR، وAgentCore runtime يتولى التوسّع وبدء التشغيل البارد وفحوص الصحة والتزام بروتوكول MCP، فلم يبقَ على الفريق إلا بناء الأدوات.\n3. الهوية: كل طلب يمر عبر مُصرّح OAuth (JWT) مرتبط بـAuth0 يتحقق من المُصدر والجمهور قبل أي أداة، والتسجيل الديناميكي يمنح العملاء الجدد اعتمادهم تلقائياً بلا توزيع كلمات مرور، مع أدوار IAM أقل صلاحية ومراقبة عبر OpenTelemetry إلى CloudWatch.\n4. التحليل الحواري: Claude على Bedrock يحوّل السؤال إلى SQL مستنداً إلى قاعدة معرفة فيها أمثلة استعلامات وسياق مخطط Redshift، ويُنفَّذ عبر Redshift Data API بمصادقة SecretArn، والحمايات تمنع حقن التعليمات، ويعرض النظام الاستعلام المنفَّذ ليتحقق المستخدم من النتيجة.\n5. تقييم السائقين: مسار آلي على جداول EventBridge اليومية والأسبوعية والشهرية يحسب لكل سائق تقييماً من الالتزام بالمواعيد والاستلام والتسليم والإلغاء وحجم العمل، ثم يكتب Bedrock تقريراً سردياً HTML لكل سائق يُخزَّن في S3 ويُفتح برابط موقّع.\n6. النتائج: النظام في الإنتاج منذ أغسطس 2026، وأسئلة كانت تستهلك 30 إلى 60 دقيقة عبر مطوّر تُجاب الآن في أقل من 60 ثانية، وتقارير الأداء تُولَّد تلقائياً بدل أن تكون يدوية أو غائبة.\n\nشو تعمل، وهذه خطوات من التجربة نفسها:\n1. ابدأ بالسؤال التشغيلي الأكثر تكراراً وحوّله إلى أداة قراءة واحدة على مستودع بياناتك.\n2. اعرض الاستعلام المنفَّذ مع الجواب، فهذا ما يجعل الثقة ممكنة لدى الفرق غير التقنية.\n3. اربط الهوية بمزوّد OAuth مؤسسي وأدوار أقل صلاحية، وأبقِ الأدوات للقراءة فقط حتى تثبت الدقة.\n\nلازم تنبّه: هذه حالة عميل نشرتها AWS، والأرقام من الشركة والشريك لا تقييم مستقل. و«أقل من 60 ثانية» تخص أسئلة روتينية محددة لا كل سؤال. وتوليد SQL يستلزم مراجعة بشرية للنتائج الحساسة.\n\nالمصدر: مدونة AWS للتعلم الآلي، 30 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/\n\n#الذكاء_الاصطناعي #AWS #MCP #اللوجستيات #أخبار_التقنية",
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-31T00:41:56+00:00"
+    },
+    "c9b404aa3d628d": {
+      "chars": 2492,
+      "link": "",
+      "message_id": 36,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "text": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.\n\nأهلاً وسهلاً بكم متابعي قناة Obsidian Vanguard.\n\nإليك هذا المستجد في أخبار التقنيات اليوم.\n\nتوصيات استدلال جاهزة على عناقيد HyperPod بدل التجربة اليدوية\n\nنشرت مدونة AWS في 30 ديسمبر إعلاناً عن توفّر توصيات الاستدلال للذكاء الاصطناعي التوليدي في Amazon SageMaker على عناقيد HyperPod المُدارة بـAmazon EKS: تُحضر نموذجك وتصف حركة الطلبات وتختار هدفاً واحداً، فتعود التوصية مُقاسة على عتادك وجاهزة للنشر.\n\n1. المشكلة: الأداء يعتمد على خمسة إعدادات لكل نموذج، بينها الحاوية وعدد وحدات GPU وفك الترميز التخميني. والتجربة اليدوية بطيئة: عقدة ml.g7.12xlarge استغرقت 12 دقيقة قبل أول طلب اختبار، و58 دقيقة لاختبار ثلاث تهيئات.\n2. الحل: مهمة توصية تفحص العنقود وتُضيّق الحاويات ودرجات التوازي وأحجام الدفعات وتطبّق التحسين المناسب لهدفك وتقيس كل مرشّح بأداة NVIDIA AIPerf، ثم تعيد قائمة مرتّبة بقياساتها. والأهداف ثلاثة: تعظيم الإنتاجية (نسخة مسودة EAGLE 3)، أو تقليل زمن أول رمز (ضبط النوى)، أو خفض التكلفة.\n3. على عنقودك: عقدة قياس مؤقتة تُحذف بعد التشغيل، ومولّد حمل داخل شبكتك الافتراضية، واستبعاد أي قياس تشوّشه أحمال أخرى، ثم حفظ ملفات Kubernetes المقاسة في S3.\n4. مثال: على Llama-3.2-3B-Instruct وعقدة ml.g7.12xlarge رتّبت المهمة حاوية vLLM 0.35.0 بلا فك ترميز تخميني أولاً بـ6466 رمزاً في الثانية عند 256 طلباً متزامناً، مقابل 3309 للنسخة مع المسودة، فسجّلت أن التحسين لم يُطبَّق. وفي هدف زمن أول رمز لم يجد ضبط النوى نوى محسّنة لهذا النموذج، فأوصت بالحاوية نفسها عند ثمانية طلبات بوسيط 30.06 مللي ثانية.\n5. درس مهم: في تجربة ثانية بمجموعة بيانات أفضل صارت نسخة المسودة أسرع 13% عند أربعة طلبات و5% عند 16، وأبطأ 2% عند 32 و4% عند 40، فبقي الترتيب لصالح الأساس عند أعلى إنتاجية. قارن مستويات التوازي في الملف لا التوصية الأولى.\n\nشو تعمل، وهذه خطوات من المقال:\n1. جرّبها على عنقود اختبار، وتأكد من الشروط: عنقود EKS بحالة InService ووضع تزويد مستمر ونقطة وصول عامة ومجموعة نسخ لها تهيئة دورة حياة.\n2. حدّث برمجيات العنقود إن لزم، وإلا تعذّر حذف عقدة القياس وبقيت تُحاسب عليها.\n3. شغّل المهمة بحركة تحاكي إنتاجك، ثم انشر ملف deployment.yaml المقاس بدل نسخ التوصية يدوياً.\n\nلازم تنبّه: النتائج من نموذج واحد وعقدة واحدة وحركة اصطناعية. وكل توصية في التجربتين وُسمت بأن القياس منقوص، فخُذها مؤشراً لا رقماً مؤكداً. والتحسين يستهلك حصة تدريب والقياس حصة العنقود.\n\nالمصدر: مدونة AWS للتعلم الآلي، 30 ديسمبر 2026.\nhttps://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/\n\n#الذكاء_الاصطناعي #AWS #SageMaker #استدلال #أخبار_التقنية",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-31T06:45:30+00:00"
     },
     "dd4f65894cf05f": {
       "channel_message_id": 215,
@@ -518,6 +531,16 @@
       "status": "queued",
       "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
       "ts": "2026-12-29T10:19:20+00:00"
+    },
+    "c9b404aa3d628d": {
+      "chars": 2492,
+      "link": "",
+      "message_id": 36,
+      "provider": "manual",
+      "source": "منشور جاهز (يدوي)",
+      "status": "drafted",
+      "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
+      "ts": "2026-12-31T06:45:30+00:00"
     },
     "d9df964af7d614": {
       "chars": 0,
