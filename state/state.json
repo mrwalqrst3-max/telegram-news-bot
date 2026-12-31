@@ -1,5 +1,15 @@
 {
   "compose_queue": {
+    "0d69908df2ebc3": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+      "notice_message_id": 37,
+      "published": "2026-12-31T15:38:20+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Samsung Account, which connects approximately 2.1 billion users worldwide to Samsung devices and services, runs a multiagent AIOps system built on Amazon Bedrock AgentCore. Its site reliability engineering (SRE) team uses the system to help operate the service around the clock. The team has expanded the system from read-only analysis to planning and executing approved operations, with people retaining control over changes to the production environment. Part 1 describes the system architecture, the foundations that make it reliable, and the approach to gradually expanding autonomy.",
+      "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+      "ts": "2026-12-31T15:47:59+00:00"
+    },
     "17a126bdef40b5": {
       "composed_ts": "2026-12-29T20:24:17+00:00",
       "draft_key": "4b14e4b1ca5b84",
@@ -314,6 +324,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T16:48:29+00:00"
     },
+    "0d69908df2ebc3": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+      "message_id": 37,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+      "ts": "2026-12-31T15:47:59+00:00"
+    },
     "0f8a01e163a521": {
       "channel_message_id": 218,
       "chars": 2485,
@@ -598,7 +618,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-31T06:43:11+00:00",
+  "last_draft_run": "2026-12-31T15:47:59+00:00",
   "last_publish_run": "2026-12-31T15:03:04+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
