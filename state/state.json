@@ -84,6 +84,16 @@
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "ts": "2026-12-29T13:22:25+00:00"
     },
+    "7a8c30dd81d880": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "notice_message_id": 39,
+      "published": "2026-12-31T15:38:00+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "Samsung Account is the unified authentication system that connects approximately 2.1 billion users worldwide to Samsung devices and services.",
+      "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+      "ts": "2026-12-31T18:02:57+00:00"
+    },
     "8f5e311dbe3680": {
       "composed_ts": "2026-12-30T04:19:47+00:00",
       "draft_key": "a84e874f5b6bc0",
@@ -492,6 +502,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-29T07:10:02+00:00"
     },
+    "7a8c30dd81d880": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "message_id": 39,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+      "ts": "2026-12-31T18:02:57+00:00"
+    },
     "8956b90de58473": {
       "channel_message_id": 207,
       "chars": 2547,
@@ -641,7 +661,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-31T15:47:59+00:00",
+  "last_draft_run": "2026-12-31T18:02:57+00:00",
   "last_publish_run": "2026-12-31T18:02:40+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
