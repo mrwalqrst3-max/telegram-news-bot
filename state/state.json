@@ -96,6 +96,16 @@
       "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
       "ts": "2026-12-31T18:02:57+00:00"
     },
+    "852d3a92c5acc8": {
+      "link": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "notice_message_id": 41,
+      "published": "2026-12-31T17:56:15+00:00",
+      "source": "AWS Machine Learning",
+      "status": "pending",
+      "summary": "When enterprises migrate to AWS, their block storage volumes typically arrive at the size they were provisioned on-premises. On-premises, teams size a volume for the capacity a workload will need over its full lifecycle and provision that up front. Much of that capacity then sits empty while waiting for growth. For example, a volume provisioned at 1,000 GiB might hold only 300 GiB of data. On-premises, the array is already paid for, so unused capacity costs nothing extra.",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "ts": "2026-12-31T20:04:12+00:00"
+    },
     "8f5e311dbe3680": {
       "composed_ts": "2026-12-30T04:19:47+00:00",
       "draft_key": "a84e874f5b6bc0",
@@ -535,6 +545,16 @@
       "title": "السلام عليكم ورحمة الله وبركاته، حياكم الله جميعاً.",
       "ts": "2026-12-31T18:07:27+00:00"
     },
+    "852d3a92c5acc8": {
+      "chars": 0,
+      "link": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "message_id": 41,
+      "provider": "",
+      "source": "AWS Machine Learning",
+      "status": "queued",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "ts": "2026-12-31T20:04:12+00:00"
+    },
     "8956b90de58473": {
       "channel_message_id": 207,
       "chars": 2547,
@@ -684,7 +704,7 @@
       "ts": "2026-12-29T18:18:34+00:00"
     }
   },
-  "last_draft_run": "2026-12-31T18:02:57+00:00",
+  "last_draft_run": "2026-12-31T20:04:12+00:00",
   "last_publish_run": "2026-12-31T20:03:53+00:00",
   "mode": "manual",
   "mode_changed_at": "2026-12-29T07:05:41+00:00",
