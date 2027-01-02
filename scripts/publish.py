@@ -25,9 +25,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 YIELD_CHECK_SECONDS = 60
-TRANSIENT_RETRIES = 3
+TRANSIENT_RETRIES = 6
 TRANSIENT_DELAY_SECONDS = 5
-TRANSIENT_ROUNDS = 3
+TRANSIENT_DELAYS = (5, 10, 20, 30, 30, 60)
+TRANSIENT_ROUNDS = 6
 
 
 def _is_transient(exc):
@@ -39,7 +40,26 @@ def _is_transient(exc):
     text = str(exc)
     if "تعذر الاتصال بتيليجرام" in text:
         return True
-    return re.search(r'"error_code"\s*:\s*5\d\d', text) is not None
+    if re.search(r'"error_code"\s*:\s*5\d\d', text) is not None:
+        return True
+    return re.search(r'"error_code"\s*:\s*429', text) is not None
+
+
+def _retry_after_seconds(exc):
+    """مدة الانتظار التي يطلبها تيليجرام عند 429 (retry_after)، أو None."""
+    match = re.search(r'"retry_after"\s*:\s*(\d+)', str(exc))
+    if not match:
+        return None
+    try:
+        return max(1, int(match.group(1)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _transient_delay(attempt):
+    """تباعد متزايد بين محاولات الأخطاء الشبكية: 5/10/20/30/30/60 ثانية."""
+    index = min(max(attempt - 1, 0), len(TRANSIENT_DELAYS) - 1)
+    return TRANSIENT_DELAYS[index]
 
 
 def telegram_retry(method, payload=None, timeout=30, retries=TRANSIENT_RETRIES):
@@ -55,10 +75,11 @@ def telegram_retry(method, payload=None, timeout=30, retries=TRANSIENT_RETRIES):
         except common.BotError as exc:
             if not _is_transient(exc) or attempt >= retries:
                 raise
+            delay = _retry_after_seconds(exc) or _transient_delay(attempt)
             common.log(
-                "انقطاع شبكي مؤقت في %s (محاولة %d/%d): %s — إعادة المحاولة بعد %d ثوان."
-                % (method, attempt, retries, exc, TRANSIENT_DELAY_SECONDS))
-            time.sleep(TRANSIENT_DELAY_SECONDS)
+                "خطأ مؤقت في %s (محاولة %d/%d): %s — إعادة المحاولة بعد %d ثوان."
+                % (method, attempt, retries, exc, delay))
+            time.sleep(delay)
 
 HELP_TEXT = (
     "أوامر البوت:\n"
@@ -271,13 +292,19 @@ def drain(offset, state, owner, budget_seconds, persist):
                 continue
             if _is_transient(exc):
                 transient_failures += 1
+                delay = _retry_after_seconds(exc) or _transient_delay(transient_failures)
                 if transient_failures <= TRANSIENT_ROUNDS:
                     common.log(
-                        "انقطاع شبكي في getUpdates بعد استنفاد المحاولات (%d/%d): متابعة المراقبة بعد %d ثوان."
-                        % (transient_failures, TRANSIENT_ROUNDS, TRANSIENT_DELAY_SECONDS))
-                    time.sleep(TRANSIENT_DELAY_SECONDS)
+                        "خطأ مؤقت في getUpdates (%d/%d): متابعة المراقبة بعد %d ثوان."
+                        % (transient_failures, TRANSIENT_ROUNDS, delay))
+                    time.sleep(delay)
                     continue
-                common.log("انقطاع شبكي متكرر في getUpdates: إنهاء الجلسة ليبدأ التشغيل التالي.")
+                common.log(
+                    "أخطاء مؤقتة متكررة في getUpdates (تجاوز %d محاولات): متابعة المراقبة بعد 60 ثانية بلا إنهاء التشغيل."
+                    % TRANSIENT_ROUNDS)
+                time.sleep(60)
+                transient_failures = 0
+                continue
             raise
         transient_failures = 0
         if not updates:
